@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/components/adminlogin.tsx","./src/components/ui.tsx","./src/pages/operationspages.tsx","./src/pages/overviewandcameras.tsx","./src/pages/safetyespreportssettings.tsx","./src/pages/trainingcenterpage.tsx","./src/pages/vehiclesandinspections.tsx"],"version":"5.9.3"}

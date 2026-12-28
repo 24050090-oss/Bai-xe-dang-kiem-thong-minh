@@ -1,0 +1,38 @@
+{
+  "train": {
+    "images": 1898,
+    "real_images": 1106,
+    "augmented_images": 792,
+    "ocr_rows": 73,
+    "independent_groups": 926,
+    "class_counts": {
+      "car": 1222,
+      "plate1": 610,
+      "plate2": 427
+    }
+  },
+  "val": {
+    "images": 335,
+    "real_images": 335,
+    "augmented_images": 0,
+    "ocr_rows": 68,
+    "independent_groups": 292,
+    "class_counts": {
+      "car": 329,
+      "plate1": 152,
+      "plate2": 83
+    }
+  },
+  "test": {
+    "images": 152,
+    "real_images": 152,
+    "augmented_images": 0,
+    "ocr_rows": 4,
+    "independent_groups": 147,
+    "class_counts": {
+      "car": 154,
+      "plate1": 82,
+      "plate2": 28
+    }
+  }
+}

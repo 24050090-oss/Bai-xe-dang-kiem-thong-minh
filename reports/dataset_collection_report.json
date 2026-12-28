@@ -1,0 +1,53 @@
+{
+  "sources_audit": [
+    {
+      "name": "Local Project Real Camera Datasets (datasets/bien_so, datasets/o_do)",
+      "license": "Project-owned real captures",
+      "requires_auth": false,
+      "status": "AVAILABLE"
+    },
+    {
+      "name": "keremberke/license-plate-object-detection (HuggingFace / Roboflow Public)",
+      "url": "https://huggingface.co/datasets/keremberke/license-plate-object-detection",
+      "license": "CC BY 4.0",
+      "requires_auth": false,
+      "status": "AVAILABLE"
+    },
+    {
+      "name": "VNLP Dataset (fict-labs/VNLP)",
+      "url": "https://github.com/fict-labs/VNLP",
+      "license": "Non-commercial research (requires author email permission)",
+      "requires_auth": true,
+      "required_action": "Xin phép tác giả qua email phamtheanh@hdu.edu.vn để nhận bộ VNLP (~37.300 ảnh).",
+      "status": "PERMISSION_REQUIRED"
+    },
+    {
+      "name": "Vietnamese License Plate YOLO (Kaggle tanhphp/vietnamese-license-plates)",
+      "url": "https://www.kaggle.com/datasets/tanhphp/vietnamese-license-plates",
+      "license": "Unspecified on GitHub mirror; requires Kaggle account & KAGGLE_KEY",
+      "requires_auth": true,
+      "required_action": "Cung cấp KAGGLE_USERNAME / KAGGLE_KEY để tải từ Kaggle.",
+      "status": "API_KEY_REQUIRED"
+    },
+    {
+      "name": "Roboflow Universe Private/API Workspaces",
+      "url": "https://universe.roboflow.com/",
+      "license": "Per-project CC BY 4.0 / Private",
+      "requires_auth": true,
+      "required_action": "Cung cấp ROBOFLOW_API_KEY nếu muốn tải thêm workspace Roboflow.",
+      "status": "API_KEY_REQUIRED"
+    }
+  ],
+  "local_real_datasets": {
+    "imported_images": 355,
+    "sessions": 49
+  },
+  "external_cc_by_4": {
+    "license": "CC BY 4.0",
+    "downloaded_splits": {
+      "valid": 500,
+      "test": 500,
+      "train": 500
+    }
+  }
+}

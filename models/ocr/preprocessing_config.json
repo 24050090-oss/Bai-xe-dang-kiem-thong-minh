@@ -1,0 +1,6 @@
+{
+  "input_width": 160,
+  "input_height": 48,
+  "grayscale": true,
+  "pad_value": 127
+}

@@ -1,0 +1,261 @@
+{
+  "processed_images": 302,
+  "skipped_existing": 1291,
+  "tier_counts": {
+    "HIGH_CONFIDENCE": 103,
+    "NEED_REVIEW": 420
+  },
+  "need_review_count": 302,
+  "need_review_sample": [
+    {
+      "image": "ccby4_train_CarLongPlate321/entry/CarLongPlate321_jpg.rf.41d78ee0af831e67c514007aaa48d8f9.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate347/entry/CarLongPlate347_jpg.rf.3db23f56bc82a46ace6f3451209012e4.jpg",
+      "status": "VERIFIED",
+      "n_objects": 3
+    },
+    {
+      "image": "ccby4_train_CarLongPlate353/entry/CarLongPlate353_jpg.rf.39e67ea50aa5bf5e88584bc88595154f.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate372/entry/CarLongPlate372_jpg.rf.04852f1fccecc1a29d2fb807ac300c75.jpg",
+      "status": "NEED_REVIEW",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate439/entry/CarLongPlate439_jpg.rf.396e27c8ccbad5e5b8b0272c483c30cf.jpg",
+      "status": "VERIFIED",
+      "n_objects": 3
+    },
+    {
+      "image": "ccby4_train_CarLongPlate451/entry/CarLongPlate451_jpg.rf.03b9a8297a598215999a32a7f2e6b264.jpg",
+      "status": "NEED_REVIEW",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate464/entry/CarLongPlate464_jpg.rf.06d598d7b0ac0cf9390ac7eaedf602c9.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate468/entry/CarLongPlate468_jpg.rf.3ca5a39bc70caa11adbb646edb2ef35c.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate481/entry/CarLongPlate481_jpg.rf.02d36914aa61045cf3fd3c28234b9e04.jpg",
+      "status": "NEED_REVIEW",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate49/entry/CarLongPlate49_jpg.rf.01fe374483f80417b5bdd1f3fd08fc23.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate504/entry/CarLongPlate504_jpg.rf.058ae9d17166c29b7288d02634ca45c7.jpg",
+      "status": "NEED_REVIEW",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate507/entry/CarLongPlate507_jpg.rf.38f2b7c3114cd3fdcc0ab051fe7893d6.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate509/entry/CarLongPlate509_jpg.rf.0037e7821893cb0c255a1937f9bdaba0.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate527/entry/CarLongPlate527_jpg.rf.3ed782717844d630d4ed966cd645bc04.jpg",
+      "status": "VERIFIED",
+      "n_objects": 3
+    },
+    {
+      "image": "ccby4_train_CarLongPlate538/entry/CarLongPlate538_jpg.rf.0190be857f4e695a4eabc55311f0da18.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate539/entry/CarLongPlate539_jpg.rf.005eabd8a44a510d5a6f8c85a38e9f60.jpg",
+      "status": "VERIFIED",
+      "n_objects": 3
+    },
+    {
+      "image": "ccby4_train_CarLongPlate54/entry/CarLongPlate54_jpg.rf.4259eefcc292656f202c918be13ed05a.jpg",
+      "status": "VERIFIED",
+      "n_objects": 3
+    },
+    {
+      "image": "ccby4_train_CarLongPlate622/entry/CarLongPlate622_jpg.rf.06b1cda8daf8c647cab7b7e63c594dc1.jpg",
+      "status": "NEED_REVIEW",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate634/entry/CarLongPlate634_jpg.rf.09260aee994fe515254beff63fc415c2.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate643/entry/CarLongPlate643_jpg.rf.3e3e8699da28ccd94e4e81e6f329e807.jpg",
+      "status": "NEED_REVIEW",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate67/entry/CarLongPlate67_jpg.rf.3e65dce2ddb9208161c61092112d2487.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate692/entry/CarLongPlate692_jpg.rf.092da1f436991e41cff3e7edab36cdf7.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate725/entry/CarLongPlate725_jpg.rf.411307c88666a234e7d95d14c0b5d046.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate742/entry/CarLongPlate742_jpg.rf.3f4049a9dec0c58853b344a46b56e68e.jpg",
+      "status": "NEED_REVIEW",
+      "n_objects": 4
+    },
+    {
+      "image": "ccby4_train_CarLongPlate745/entry/CarLongPlate745_jpg.rf.3f8cad3a80d2aa82ab5db9329266adc2.jpg",
+      "status": "NEED_REVIEW",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate763/entry/CarLongPlate763_jpg.rf.4000c070fdf2c6db51f5b0e786acae1f.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate779/entry/CarLongPlate779_jpg.rf.077b2a6d1f3dd74faca7e1461578ed22.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate841/entry/CarLongPlate841_jpg.rf.4259a50c57a41086fd792e46a7dd441e.jpg",
+      "status": "NEED_REVIEW",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate852/entry/CarLongPlate852_jpg.rf.05585152d62f72f246e7b7c31a3540f4.jpg",
+      "status": "NEED_REVIEW",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate873/entry/CarLongPlate873_jpg.rf.3f8034145091304f7e7314ec1c56fe78.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate89/entry/CarLongPlate89_jpg.rf.072c69bc0bc9fc2d24739c954b52eb2f.jpg",
+      "status": "NEED_REVIEW",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate902/entry/CarLongPlate902_jpg.rf.409f122191cdd7605f378aa7faed9e27.jpg",
+      "status": "VERIFIED",
+      "n_objects": 3
+    },
+    {
+      "image": "ccby4_train_CarLongPlate911/entry/CarLongPlate911_jpg.rf.3e603fed3ee175d0dd4d9ea789f3f02e.jpg",
+      "status": "NEED_REVIEW",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate927/entry/CarLongPlate927_jpg.rf.0671d674aafb380b34f7ce24d03b5505.jpg",
+      "status": "VERIFIED",
+      "n_objects": 5
+    },
+    {
+      "image": "ccby4_train_CarLongPlate948/entry/CarLongPlate948_jpg.rf.05a8c8eb3ab2a703782859e53e470017.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate963/entry/CarLongPlate963_jpg.rf.07f1764b216f185be96de5f26f1e080e.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate990/entry/CarLongPlate990_jpg.rf.3e5b1c695d16825229e3552cfbdd100a.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlate996/entry/CarLongPlate996_jpg.rf.381c12ee8f94af9c5d476a2f390c2327.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlateGen1018/entry/CarLongPlateGen1018_jpg.rf.079999408c9a99971d4e1b81c5c4774a.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlateGen1054/entry/CarLongPlateGen1054_jpg.rf.40c250007a4b0de8930f7763ef881196.jpg",
+      "status": "NEED_REVIEW",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlateGen1058/entry/CarLongPlateGen1058_jpg.rf.387adc6c9c6c6ed4abd481439da3df68.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlateGen1062/entry/CarLongPlateGen1062_jpg.rf.071c5d6c4bf723a4bfdfa6d99507927e.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlateGen1089/entry/CarLongPlateGen1089_jpg.rf.3f4c88a59a4f19e89083dbf9376d95bb.jpg",
+      "status": "NEED_REVIEW",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlateGen1092/entry/CarLongPlateGen1092_jpg.rf.422869016d25721e9bf9724ccac8194e.jpg",
+      "status": "NEED_REVIEW",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlateGen1127/entry/CarLongPlateGen1127_jpg.rf.4022abfa4094658609aad66358feb029.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlateGen1153/entry/CarLongPlateGen1153_jpg.rf.40d8d76c5cc5251cf0a7f2696d22c134.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlateGen1163/entry/CarLongPlateGen1163_jpg.rf.0195ce73b524a4930ac702a3a539bd69.jpg",
+      "status": "NEED_REVIEW",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlateGen1176/entry/CarLongPlateGen1176_jpg.rf.08a4843797c3a969d630b17f5daad5e6.jpg",
+      "status": "VERIFIED",
+      "n_objects": 3
+    },
+    {
+      "image": "ccby4_train_CarLongPlateGen1195/entry/CarLongPlateGen1195_jpg.rf.00b884bb61502a4c2f4bb9060c92c982.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    },
+    {
+      "image": "ccby4_train_CarLongPlateGen1233/entry/CarLongPlateGen1233_jpg.rf.03b4549d22f850044f194ef77984128e.jpg",
+      "status": "VERIFIED",
+      "n_objects": 2
+    }
+  ]
+}

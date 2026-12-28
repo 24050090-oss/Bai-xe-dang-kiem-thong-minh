@@ -1,0 +1,15 @@
+{
+  "readable_test_plates": 4,
+  "character_accuracy": 0.9032,
+  "cer": 0.0968,
+  "full_plate_accuracy_on_gt": 0.75,
+  "line1_accuracy": 0.75,
+  "line2_accuracy": null,
+  "abstained_rate": 0.7525,
+  "avg_ocr_ms": 30.9,
+  "rapidocr_pretrained_comparison": {
+    "full_plate_accuracy_on_gt": 1.0,
+    "character_accuracy": 1.0,
+    "cer": 0.0
+  }
+}

@@ -1,0 +1,1081 @@
+{
+  "e2e_detected_readable": 4,
+  "e2e_exact_correct": 1,
+  "e2e_exact_recall": 0.25,
+  "avg_e2e_latency_ms": 180.78,
+  "ram_mb": 1396.1,
+  "vram_peak_mb": 435.5,
+  "per_camera": {
+    "entry": {
+      "images": 152,
+      "readable_gt": 4,
+      "correct": 1
+    }
+  },
+  "per_image": [
+    {
+      "image": "images/test/5c463e942caa44882509.jpg",
+      "camera": "entry",
+      "readable_gt": 1,
+      "predicted_plates": 1,
+      "correct": 1
+    },
+    {
+      "image": "images/test/b37a2d20c26ce327719e.jpg",
+      "camera": "entry",
+      "readable_gt": 1,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/8322e0c3624776511ba9.jpg",
+      "camera": "entry",
+      "readable_gt": 1,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/48160712ff1f061fca23.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/088400e6132670dde00b.jpg",
+      "camera": "entry",
+      "readable_gt": 1,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/e2d8101c3406ab05c414.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/7969167e95c6b3ef2083.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/1c96995604d268315806.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/3166824ece4471e3fe07.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/40cafc30ffb03b0b9d29.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/9ce4b153cbe84d87f90b.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/ab642f8387832e315726.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/24f967ef1566d89d3be9.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/0783f5f0fccbc5b00751.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/f93a8b2cfff2c9c9657a.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/a7eb068867409923ff0f.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/75c11381972fb1055b1f.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/ee2a4fce579b2f2fc2c1.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/d8006796e03fa529fda3.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/4563a2caa8c20360195e.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/46539d30cd6957ea149f.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/e5c0977212befa543e61.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/06d8e86456567a1f21b3.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/0772606124a62944b376.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/2a74641f20f1b3a28553.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/9cf914ce74f244d99f24.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/925fb13c87945228eef7.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/65dcc5d9105257c59af9.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/71abdd37523aa760e0a0.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/1163f78edc5a97f36620.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/83c12e27f3ebedcb795c.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/ebc9629446604e338dfb.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/2c78eb0a83dfc2eba6b5.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/e57c17bfc4b32c2819bc.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/aa9185c5e21b78889a9b.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/6b8488be3d57c289c0af.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 2,
+      "correct": 0
+    },
+    {
+      "image": "images/test/bc08e9b8cb930b9d549f.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/f417a7181b6053338398.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/bae24c0511c3356d9445.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/2f1bf6ae9aa020f92d7c.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/253096101da239ba313a.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/61108438d3146f8f3e5c.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/4a0a3e62d17472976340.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/96859776354cf8268bc4.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/9077e04912d58ae70140.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/4f4cdca4670362a430fb.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/901a78f8f13a8127748a.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/8276defd63372511c012.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/e83fbc5a6865b73dc4b3.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/5531b00ea8588dd22587.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/0fc7ed9ef52778d1f9db.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/278c55316b7bd870760b.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/4ae153977c75159fc37d.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/a70187794052a4b01a21.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/4581f69223d46923cb2f.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/fab75b11281ebe1d5eac.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/4416b85e91c20736b278.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/b796a735f21d3e3eb951.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/d8208a6569be82ce24b0.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/bfb45c97040749455ccb.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/9d634f32c177e7479da6.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/cb11d21a7e4148c94f6d.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/e46664fe64db2dccdf4f.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/8cc72c7576f4327c4c58.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/e7822664060a8ceb5097.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/2395b6537f8eb0ccc4c1.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/6956e0125335f5a8a3ab.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/bbced622c3c9fb146c17.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/8393adaca3684e2b112f.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/c3a4862b55cf2b2d02d8.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/6d918780bacb488c1059.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/a749385d510b8a09a217.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/45ce42c6aca3e44bc6a6.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/df5c4de8ed9105ecafae.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/938b5a07ca44f36aa90e.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/2ed734b3673d301d2c23.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/f0c088d797bcab875ae9.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/9849ead6b830df995066.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/2211bb1e44675b96ecda.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/aadc6c2076ee1b9da937.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/e6c16e4e9a56791ca8d9.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/68ff82db55cbaf23cf23.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/a88558440c4915527a34.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/086f26143600f07055f1.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/4e53707a03b8ec4877b4.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/3b153be4a1340bd46d81.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/b8a08395be26d715c3f4.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/53c813cbb66f9d66823d.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/0a0ae447a1ceb7ba9ed4.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/59aae612fdf515c17c91.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/4caac79e0952c228a41b.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/690f49a1a8912b275bfb.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/3abba0f03cc4b83c8c84.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/f7b09c5517e3169382e2.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/ca22b79719ee8de4cdf8.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/cf78184f81295dbbca77.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/d58b92cf8fe44f08efab.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/8ffb4da2b30cbc2dca96.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/ff1e9ac2af65ef695ea2.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/b43ec9d793775c46e378.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/8b39c968487738148712.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/03ba3460b861129260fb.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/cdebd8497119ab6ce8d2.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/3110d0d1c03101882cd2.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/03ddeeb6c6e90b34b14d.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/159dde63c3d42721fdf1.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/5dcdec65560c1d709413.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/17dc0487cf7412d043a2.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/e7bcd1c8dac11365cb5f.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/dc1099a312632fa2262d.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/ef5e4b7f6ac0e0977799.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/0fa8ae82930fb8776bfa.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/5647d68fc2d54d8a3725.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/8702c9749c4f94ad421c.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/1f045e66533b7fc61cc9.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/b84cad830ef62f728a30.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/067e079e399b0ce82ccf.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/a093038ef25417743602.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/122d2f39a0aa9e77e639.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/1e768270146a38025592.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/2f44b9832ad815222d73.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/8362f83aaf66eed33165.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/81287bd2fbdbb7716a0c.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/849dbeb5c9ef8ca090ec.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/fb590e08d5c9b3ca125e.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/a309c940adf89a9f58dc.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/b77153fe2a5a94c7b556.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/8dbefdbd973c8dfbf06b.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/446b0d0065a7be0364c2.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/bed7a76d06d015830a79.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/d474b9f117fae3529c82.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/e53ed9d7af05f9221a78.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/2186c34e5d09307a3f77.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/b3be1ee2da3d10ad2b25.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/5bf00b5d9f19392d543a.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/0f4422f51493bbb2c2d2.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/75ecd573228015254231.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/4ca70b50ac17cf2fa41c.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/3355d40a6d4aaffcf79b.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/62e880882b3047c1d7df.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/bec7c5453a5fa1e51952.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/d82e0c191a8adea4a003.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/b233dd3a90385064e5ef.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/0030264e32908017db66.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/8b0904f4e4deaf834485.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/69d21a108985d1e38e25.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/c43cf6d4272b5ba8762f.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/095cd6a3573be3f43b0e.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    },
+    {
+      "image": "images/test/eabb18fbf94890312976.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/ff8e3fd9cf52ab49e84c.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 1,
+      "correct": 0
+    },
+    {
+      "image": "images/test/6892db5a066514ba4a69.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 2,
+      "correct": 0
+    },
+    {
+      "image": "images/test/4cfb4cd29a7e56508b08.jpg",
+      "camera": "entry",
+      "readable_gt": 0,
+      "predicted_plates": 0,
+      "correct": 0
+    }
+  ]
+}

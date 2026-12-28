@@ -1,0 +1,22 @@
+{
+  "model_type": "YOLO_DETECTOR",
+  "base_weights": "yolo11n.pt",
+  "trained_at": "2026-12-28 15:08:46",
+  "version": "1.0.0",
+  "classes": {
+    "0": "car",
+    "1": "plate1",
+    "2": "plate2"
+  },
+  "imgsz": 640,
+  "epochs_requested": 25,
+  "device": "0",
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "dataset_yaml": "D:\\BDU\\27TH02\\hk1-nam3\\he-thong-thong-minh\\ck-httm\\SmartParking_AI_Training_Kit\\SmartParking_AI\\dataset\\data.yaml",
+  "exported_files": [
+    "best.pt",
+    "last.pt",
+    "results.csv",
+    "best.onnx"
+  ]
+}

@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CK-HTTM | Thu thập dữ liệu Train AI</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-2: #273449;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #3b82f6;
+    --green: #22c55e;
+    --red: #ef4444;
+    --amber: #f59e0b;
+    --cyan: #06b6d4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+  .badge {
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: rgba(59,130,246,0.2); color: #93c5fd; border: 1px solid rgba(59,130,246,0.4);
+  }
+  .cam-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  select, input[type="text"], input[type="number"] {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 10px; font-size: 13px;
+  }
+  button {
+    cursor: pointer; border: 1px solid var(--border); background: var(--panel-2);
+    color: var(--text); border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: 500; transition: 0.15s;
+  }
+  button:hover { filter: brightness(1.12); }
+  button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  button.success { background: #16a34a; border-color: #16a34a; color: #fff; }
+  button.danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+  button.amber { background: #d97706; border-color: #d97706; color: #fff; }
+  button.active-toggle { background: var(--cyan); border-color: var(--cyan); color: #0f172a; font-weight: 700; }
+
+  .status-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; background: var(--red); }
+  .status-dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+  nav.tabs {
+    display: flex; gap: 4px; padding: 8px 16px 0; background: var(--panel);
+    border-bottom: 1px solid var(--border); overflow-x: auto;
+  }
+  .tab-btn {
+    border: none; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0;
+    padding: 8px 14px; background: transparent; color: var(--muted); font-weight: 600; white-space: nowrap;
+  }
+  .tab-btn.active { color: #fff; background: var(--bg); border-bottom-color: var(--primary); }
+  .tab-count {
+    font-size: 11px; margin-left: 6px; padding: 1px 6px; border-radius: 999px;
+    background: var(--panel-2); color: #cbd5e1;
+  }
+
+  main { flex: 1; display: grid; grid-template-columns: 1fr 390px; gap: 12px; padding: 12px; overflow: hidden; }
+  .stage-card {
+    background: #020617; border: 1px solid var(--border); border-radius: 10px;
+    display: flex; flex-direction: column; overflow: hidden; position: relative;
+  }
+  .stage-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--border);
+    font-size: 12px; flex-wrap: wrap;
+  }
+  .canvas-wrap {
+    flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; user-select: none;
+  }
+  .viewport-box { position: relative; display: inline-block; max-width: 100%; max-height: 100%; }
+  .viewport-box img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 210px); pointer-events: none; }
+  .viewport-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+
+  .side-panel {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .side-scroll { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+  .box-section { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+  .box-section h3 {
+    margin: 0 0 8px; font-size: 13px; color: #cbd5e1;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .class-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .class-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .class-btn {
+    padding: 8px; border-radius: 6px; border: 2px solid var(--border); background: var(--panel);
+    text-align: left; font-size: 13px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .class-btn.selected { border-color: var(--primary); background: rgba(59,130,246,0.2); }
+  .capture-big { width: 100%; padding: 12px; font-size: 15px; font-weight: 700; }
+  .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .progress-bar { height: 6px; background: var(--panel-2); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .progress-fill { height: 100%; background: var(--green); transition: width 0.25s; }
+
+  .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; max-height: 280px; overflow-y: auto; }
+  .thumb {
+    position: relative; border: 2px solid var(--border); border-radius: 6px;
+    overflow: hidden; cursor: pointer; background: #020617; aspect-ratio: 16/10;
+  }
+  .thumb.active { border-color: var(--primary); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb-tag {
+    position: absolute; bottom: 2px; left: 2px; right: 2px; font-size: 10px;
+    padding: 1px 4px; border-radius: 4px; background: rgba(15,23,42,0.88);
+    display: flex; justify-content: space-between; gap: 4px;
+  }
+  .tag-ok { color: #4ade80; }
+  .tag-wait { color: #fbbf24; }
+  .plate-pill {
+    display: inline-block; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 13px;
+    background: rgba(245,158,11,0.18); border: 1px solid #f59e0b; color: #fde68a;
+  }
+
+  .toast {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; border: 1px solid var(--primary); color: #fff;
+    padding: 8px 16px; border-radius: 8px; font-size: 13px; z-index: 999; display: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  .slot-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px;
+    border-radius: 6px; font-size: 12px; border: 1px solid var(--border); cursor: pointer;
+  }
+  .slot-pill.empty { background: rgba(34,197,94,0.16); border-color: #22c55e; color: #86efac; }
+  .slot-pill.occ { background: rgba(239,68,68,0.18); border-color: #ef4444; color: #fca5a5; }
+  .hidden { display: none !important; }
+  @media (max-width: 960px) {
+    main { grid-template-columns: 1fr; overflow-y: auto; }
+    body { height: auto; overflow: auto; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="status-dot" id="camDot"></span>
+    <span>CK-HTTM AI Data Collector</span>
+    <span class="badge" id="camInfo">Đang kết nối...</span>
+  </div>
+  <div class="cam-bar">
+    <select id="camSelect" title="Chọn Webcam"></select>
+    <select id="resSelect" title="Độ phân giải">
+      <option value="1280x720">1280x720 (HD)</option>
+      <option value="640x480">640x480 (Nhanh)</option>
+      <option value="1920x1080">1920x1080 (FullHD)</option>
+    </select>
+    <button onclick="scanCameras()">Dò webcam</button>
+    <button id="btnFlip" onclick="toggleFlip()">Lật ngang</button>
+    <button onclick="rotateCam()">Xoay 90°</button>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="o_do" onclick="switchTab('o_do')">1. Bãi xe & Khung ô đỗ <span class="tab-count" id="cnt-o_do">0</span></button>
+  <button class="tab-btn" data-tab="bien_so" onclick="switchTab('bien_so')">2. Biển số & Loại xe (4/7 chỗ / Xe tải / Nhiên liệu) <span class="tab-count" id="cnt-bien_so">0 / 0 / 0</span></button>
+  <button class="tab-btn" data-tab="label" onclick="switchTab('label')">3. Kho ảnh & Gán nhãn nhanh</button>
+</nav>
+
+<main>
+  <!-- KHUNG CAMERA / ANH CHINH -->
+  <section class="stage-card">
+    <div class="stage-toolbar">
+      <div class="row">
+        <strong id="stageTitle">Camera trực tiếp</strong>
+        <span class="muted" id="stageHint"></span>
+      </div>
+      <div class="row" id="liveToolbar">
+        <button id="btnFreeze" onclick="toggleFreeze()">Chụp đứng hình để khoanh</button>
+        <button onclick="clearBoxes()">Xóa khung đang vẽ (R)</button>
+      </div>
+      <div class="row hidden" id="labelToolbar">
+        <button onclick="prevEdit()">◀ Ảnh trước (←)</button>
+        <span id="editFileName" class="muted">Chưa chọn ảnh</span>
+        <button onclick="nextEdit()">Ảnh sau (→) ▶</button>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <div class="viewport-box" id="viewportBox">
+        <img id="stageImg" src="/video_feed" alt="Camera stream">
+        <canvas id="overlayCanvas"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANG DIEU KHIEN BEN PHAI -->
+  <aside class="side-panel">
+    <div class="side-scroll">
+      <!-- Thong ke nhanh -->
+      <div class="box-section" id="statsSection">
+        <h3>
+          <span id="statsTitle">Tiến độ dữ liệu</span>
+          <span class="muted" id="statsNumbers">0 ảnh</span>
+        </h3>
+        <div class="progress-bar"><div class="progress-fill" id="statsProgress" style="width:0%"></div></div>
+        <div class="muted" id="statsDetail" style="margin-top:6px;"></div>
+      </div>
+
+      <!-- PANEL CHUP DU LIEU (TAB 1-3) -->
+      <div id="capturePanels">
+        <!-- TAB 1: O DO (CHAM 4 DIEM + CTRL+Z) -->
+        <div class="box-section hidden" id="panel-o_do">
+          <h3>
+            <span>Vẽ ô đỗ 4 điểm & Trạng thái</span>
+            <span class="muted" id="slotDrawProgress">0/4 điểm</span>
+          </h3>
+          <div class="row" style="margin-bottom:8px;">
+            <button id="btnSlotDrawMode" onclick="toggleSlotDrawMode()">📍 Chấm 4 điểm vẽ ô</button>
+            <button onclick="undoSlotPoint()" title="Lùi về 1 điểm (Ctrl+Z)">↩ Lùi 1 điểm (Ctrl+Z)</button>
+          </div>
+          <div class="row" style="margin-bottom:8px;">
+            <button class="success" onclick="saveSlotsConfig()">💾 Lưu cấu hình ô</button>
+            <button class="danger" onclick="clearSlotsConfig()">Xóa hết ô</button>
+          </div>
+          <div id="slotList" class="row" style="margin-bottom:8px;"></div>
+          <div class="muted">
+            <b>Cách vẽ:</b> Bật <b>Chấm 4 điểm</b>, click 4 góc trên ảnh → đủ điểm thứ 4 tự thành 1 ô đỗ, click điểm thứ 5 tự bắt đầu ô mới. Nhấn <b>Ctrl+Z</b> để lùi lại 1 điểm. Tắt vẽ để click vào ô đổi <b>Trống ↔ Có xe</b>.
+          </div>
+        </div>
+
+        <!-- TAB 2: BIEN SO + TICH HOP LOAI XE 4/7 CHO & NHIEN LIEU -->
+        <div class="box-section hidden" id="panel-bien_so">
+          <h3>
+            <span>Biển số & Loại xe (4/7 chỗ / Xe tải / Nhiên liệu)</span>
+            <span class="plate-pill hidden" id="livePlateBadge">--</span>
+          </h3>
+          <div class="row" style="margin-bottom:8px;">
+            <button id="btnRolePlate" class="active-toggle" onclick="setDrawRole('plate')" style="flex:1;">🪪 Khung BIỂN SỐ (Q)</button>
+            <button id="btnRoleCar" onclick="setDrawRole('car')" style="flex:1;">🚗 Khung THÂN XE (W)</button>
+          </div>
+          <div class="muted" id="yoloStatusRow" style="margin-bottom:6px;">YOLO: Đang kiểm tra...</div>
+          <div class="row" style="margin-bottom:8px;">
+            <button id="btnLiveOcr" onclick="toggleLiveOcr()">🔍 Tự nhận diện (YOLO + OCR)</button>
+            <button onclick="runManualOcr()">Đọc biển ngay</button>
+          </div>
+          <div class="row" style="margin-bottom:8px;">
+            <input type="text" id="plateTextInput" placeholder="Số biển hiển thị trên khung (vd: 51F-123.45)" style="flex:1;" oninput="renderCanvas()">
+          </div>
+          <div style="margin-bottom:8px;">
+            <div class="muted" style="margin-bottom:4px;">Loại xe:</div>
+            <div class="class-grid three" id="loaiXeClasses"></div>
+          </div>
+          <div style="margin-bottom:8px;">
+            <div class="muted" style="margin-bottom:4px;">Loại nhiên liệu:</div>
+            <div class="class-grid three" id="nhienLieuClasses"></div>
+          </div>
+          <div class="row" style="margin-bottom:6px;">
+            <label class="row" style="cursor:pointer;"><input type="checkbox" id="chkSaveBienSo" checked><span>Lưu <b>Biển số</b></span></label>
+            <label class="row" style="cursor:pointer;"><input type="checkbox" id="chkSaveLoaiXe" checked><span>Lưu <b>Loại xe</b></span></label>
+            <label class="row" style="cursor:pointer;"><input type="checkbox" id="chkSaveNhienLieu" checked><span>Lưu <b>Nhiên liệu</b></span></label>
+          </div>
+          <div class="muted">
+            Chọn chế độ vẽ khung <b>Biển số (Q)</b> hoặc <b>Thân xe (W)</b>, hoặc bật <b>Live OCR</b> để tự đọc & hiện số biển trên khung. Bấm <b>Space</b> lưu đồng thời các mục đã tích!
+          </div>
+        </div>
+
+        <!-- Tuy chon & Nut chup chung -->
+        <div class="box-section">
+          <h3><span>Chụp ảnh & Ghi nhãn</span></h3>
+          <div class="row" style="margin-bottom:8px;">
+            <label class="row" style="cursor:pointer;">
+              <input type="checkbox" id="chkKeepBox">
+              <span>Giữ khung sau khi chụp</span>
+            </label>
+            <label class="row" style="cursor:pointer;">
+              <input type="checkbox" id="chkAutoCenterBox">
+              <span>Tự khoanh khung giữa</span>
+            </label>
+          </div>
+          <button class="primary capture-big" onclick="captureNow()">📸 CHỤP & LƯU NGAY (Space)</button>
+          <div class="row" style="margin-top:8px;">
+            <button id="btnAutoCap" onclick="toggleAutoCapture()" style="flex:1;">▶ Tự chụp mỗi</button>
+            <select id="autoInterval">
+              <option value="800">0.8 giây</option>
+              <option value="1500" selected>1.5 giây</option>
+              <option value="3000">3 giây</option>
+            </select>
+            <button onclick="captureEmptySample()" title="Lưu ảnh nền trống">Lưu ảnh trống</button>
+          </div>
+          <div class="row" style="margin-top:8px;">
+            <input type="file" id="uploadInput" accept="image/*" multiple class="hidden" onchange="uploadFiles(this.files)">
+            <button onclick="document.getElementById('uploadInput').click()" style="width:100%;">📁 Tải ảnh có sẵn lên dataset này</button>
+          </div>
+        </div>
+
+        <div class="box-section">
+          <h3><span>Khung đang chọn</span><span class="muted" id="curBoxCount">0 khung</span></h3>
+          <div id="curBoxList" class="muted">Chưa vẽ khung nào.</div>
+        </div>
+      </div>
+
+      <!-- TAB 3: KHO ANH & GAN NHAN -->
+      <div id="labelPanel" class="hidden">
+        <div class="box-section">
+          <h3><span>Kho ảnh & Gán nhãn</span></h3>
+          <div class="row" style="margin-bottom:8px;">
+            <select id="labelTaskSelect" onchange="loadGallery()" style="flex:1;">
+              <option value="xe_bien_so">1. Kho ảnh Xe & Biển số (1 ảnh đầy đủ thông tin)</option>
+              <option value="o_do">2. Kho ảnh Bãi xe & Ô đỗ (o_do)</option>
+            </select>
+            <select id="labelFilterSelect" onchange="loadGallery()">
+              <option value="all">Tất cả</option>
+              <option value="unlabeled">Chưa gán nhãn</option>
+              <option value="labeled">Đã gán nhãn</option>
+            </select>
+          </div>
+
+          <div id="editOdoClassRow" class="hidden">
+            <div class="muted" style="margin-bottom:6px;">Chọn lớp ô đỗ (phím 1-2):</div>
+            <div class="class-grid" id="labelClassButtons"></div>
+          </div>
+
+          <div id="editUnifiedMeta">
+            <div class="row" style="margin-bottom:8px;">
+              <button id="btnEditRolePlate" class="active-toggle" onclick="setEditRole('plate')" style="flex:1;">🪪 Vẽ Biển số (Q)</button>
+              <button id="btnEditRoleCar" onclick="setEditRole('car')" style="flex:1;">🚗 Vẽ Thân xe (W)</button>
+            </div>
+            <div class="row" style="margin-bottom:8px;">
+              <input type="text" id="editPlateText" placeholder="Số biển hiển thị trên khung" style="flex:1;" oninput="renderCanvas()">
+              <button onclick="runOcrOnEditImage()">Đọc YOLO+OCR</button>
+            </div>
+            <div style="margin-bottom:8px;">
+              <div class="muted" style="margin-bottom:4px;">Loại xe:</div>
+              <div class="class-grid three" id="editLoaiXeClasses"></div>
+            </div>
+            <div style="margin-bottom:6px;">
+              <div class="muted" style="margin-bottom:4px;">Loại nhiên liệu:</div>
+              <div class="class-grid three" id="editNhienLieuClasses"></div>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:8px;">
+            <button class="success" onclick="saveCurrentLabel()" style="flex:1;">💾 Lưu nhãn (Enter)</button>
+            <button class="amber" onclick="clearBoxes()">Xóa khung</button>
+            <button class="danger" onclick="deleteCurrentImage()" title="Xóa ảnh (Del)">🗑</button>
+          </div>
+        </div>
+
+        <div class="box-section">
+          <h3><span>Danh sách ảnh</span><span class="muted" id="galleryCount">0</span></h3>
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const COLORS = ["#22c55e", "#ef4444", "#3b82f6", "#f59e0b", "#a855f7", "#06b6d4"];
+let currentTab = "o_do";
+let camStatus = {};
+let frozen = false;
+let autoTimer = null;
+
+// Khung ve chung (bien_so, xe, label)
+let boxes = []; // [{cls, xc, yc, w, h, text?}]
+let activeCls = 0;
+let drawing = false;
+let startPt = null;
+let previewBox = null;
+
+// O DO: ve bang cham 4 diem
+let parkingSlots = []; // [{name, points:[{x,y}x4], xc, yc, w, h, state:0|1}]
+let currentSlotPts = []; // [{x, y}] toi da 3 diem cho o dang ve
+let hoverPt = null;
+let slotDrawMode = false;
+
+// BIEN SO & XE: che do ve khung + Live YOLO/OCR
+let drawRole = "plate"; // "plate" | "car"
+let editRole = "plate"; // "plate" | "car" trong Tab Kho anh
+let editLoaiXe = 0;
+let editNhienLieu = 0;
+let liveOcrTimer = null;
+let liveOcrBusy = false;
+let liveOcrDetections = []; // [{xc, yc, w, h, text, conf, source}]
+let liveCarDetections = []; // [{task, cls, name, conf, xc, yc, w, h}]
+
+function setDrawRole(role) {
+  drawRole = role;
+  document.getElementById("btnRolePlate").classList.toggle("active-toggle", role === "plate");
+  document.getElementById("btnRoleCar").classList.toggle("active-toggle", role === "car");
+  toast(role === "plate" ? "Đang vẽ: Khung BIỂN SỐ (tự đọc OCR)" : "Đang vẽ: Khung THÂN XE (Loại xe & Nhiên liệu)");
+}
+
+function setEditRole(role) {
+  editRole = role;
+  document.getElementById("btnEditRolePlate").classList.toggle("active-toggle", role === "plate");
+  document.getElementById("btnEditRoleCar").classList.toggle("active-toggle", role === "car");
+  toast(role === "plate" ? "Đang vẽ trong Kho ảnh: Khung BIỂN SỐ" : "Đang vẽ trong Kho ảnh: Khung THÂN XE");
+}
+
+// XE & NHIEN LIEU
+let selectedLoaiXe = 0;
+let selectedNhienLieu = 0;
+let taskClasses = {
+  o_do: ["o_trong", "co_xe"],
+  bien_so: ["bien_so"],
+  loai_xe: ["xe_4_cho", "xe_7_cho"],
+  nhien_lieu: ["xe_xang", "xe_dau", "xe_dien"],
+};
+
+// GALLERY / LABELER
+let galleryItems = [];
+let editIndex = -1;
+
+const stageImg = document.getElementById("stageImg");
+const canvas = document.getElementById("overlayCanvas");
+const ctx = canvas.getContext("2d");
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.style.display = "none"; }, 2200);
+}
+
+async function api(url, opts = {}) {
+  const res = await fetch(url, opts);
+  return await res.json();
+}
+
+function syncCanvasSize() {
+  const w = stageImg.clientWidth;
+  const h = stageImg.clientHeight;
+  if (w > 0 && h > 0 && (canvas.width !== w || canvas.height !== h)) {
+    canvas.width = w;
+    canvas.height = h;
+    renderCanvas();
+  }
+}
+stageImg.addEventListener("load", syncCanvasSize);
+window.addEventListener("resize", syncCanvasSize);
+setInterval(syncCanvasSize, 400);
+
+// ================= CAMERA =================
+async function scanCameras() {
+  const data = await api("/api/camera/list");
+  const sel = document.getElementById("camSelect");
+  sel.innerHTML = "";
+  if (!data.cameras.length) {
+    sel.innerHTML = `<option value="">Không thấy webcam</option>`;
+  } else {
+    data.cameras.forEach(c => {
+      const opt = document.createElement("option");
+      opt.value = c.index;
+      opt.textContent = c.label;
+      if (c.active) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
+  updateCamUI(data.status);
+}
+
+document.getElementById("camSelect").addEventListener("change", async (e) => {
+  if (e.target.value === "") return;
+  const res = await api("/api/camera/select", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ index: parseInt(e.target.value, 10) }),
+  });
+  updateCamUI(res.status);
+  toast(res.ok ? `Đã chuyển sang Camera ${e.target.value}` : (res.status.error || "Lỗi đổi camera"));
+});
+
+document.getElementById("resSelect").addEventListener("change", async (e) => {
+  const [w, h] = e.target.value.split("x").map(Number);
+  const res = await api("/api/camera/select", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ width: w, height: h }),
+  });
+  updateCamUI(res.status);
+});
+
+async function toggleFlip() {
+  const res = await api("/api/camera/select", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ flip_h: !camStatus.flip_h }),
+  });
+  updateCamUI(res.status);
+}
+
+async function rotateCam() {
+  const next = ((camStatus.rotate || 0) + 90) % 360;
+  const res = await api("/api/camera/select", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ rotate: next }),
+  });
+  updateCamUI(res.status);
+}
+
+function updateCamUI(st) {
+  if (!st) return;
+  camStatus = st;
+  const dot = document.getElementById("camDot");
+  const info = document.getElementById("camInfo");
+  if (st.connected) {
+    dot.classList.add("ok");
+    info.textContent = `Cam ${st.cam_index} | ${st.width}x${st.height} | ${st.fps} FPS`;
+  } else {
+    dot.classList.remove("ok");
+    info.textContent = st.error || "Chưa kết nối webcam";
+  }
+  document.getElementById("btnFlip").classList.toggle("active-toggle", !!st.flip_h);
+}
+
+setInterval(async () => {
+  try { updateCamUI(await api("/api/camera/status")); } catch {}
+}, 2500);
+
+function toggleFreeze() {
+  if (currentTab === "label") return;
+  frozen = !frozen;
+  const btn = document.getElementById("btnFreeze");
+  btn.classList.toggle("active-toggle", frozen);
+  btn.textContent = frozen ? "▶ Quay lại Camera live" : "Chụp đứng hình để khoanh";
+  stageImg.src = frozen ? `/api/snapshot.jpg?t=${Date.now()}` : "/video_feed";
+}
+
+// ================= TABS & OVERVIEW =================
+async function refreshOverview() {
+  const data = await api("/api/overview");
+  for (const [t, st] of Object.entries(data.tasks)) {
+    taskClasses[t] = st.classes;
+    const cnt = document.getElementById(`cnt-${t}`);
+    if (cnt && t !== "bien_so") cnt.textContent = st.total;
+  }
+  const cntBS = document.getElementById("cnt-bien_so");
+  if (cntBS && data.tasks.bien_so && data.tasks.loai_xe && data.tasks.nhien_lieu) {
+    cntBS.textContent = `${data.tasks.bien_so.total} ảnh`;
+  }
+  if (data.yolo) {
+    const bsOk = data.yolo.bien_so ? "✅ bien_so.onnx" : "Chưa có bien_so.onnx (dùng OCR)";
+    const lxOk = data.yolo.loai_xe ? "✅ loai_xe.onnx" : "Chưa train loai_xe";
+    const nlOk = data.yolo.nhien_lieu ? "✅ nhien_lieu.onnx" : "Chưa train nhien_lieu";
+    document.getElementById("yoloStatusRow").textContent = `YOLO: ${bsOk} | ${lxOk} | ${nlOk}`;
+  }
+  renderVehicleButtons();
+  updateStatsBox(data.tasks);
+}
+
+function updateStatsBox(tasksMap) {
+  if (currentTab === "bien_so") {
+    const bs = tasksMap.bien_so, lx = tasksMap.loai_xe, nl = tasksMap.nhien_lieu;
+    if (!bs || !lx || !nl) return;
+    document.getElementById("statsTitle").textContent = "Tiến độ: Kho Xe & Biển số";
+    document.getElementById("statsNumbers").textContent = `${bs.total} ảnh (${bs.labeled} biển | ${lx.labeled} xe)`;
+    const pct = Math.min(100, Math.round((bs.total / 150) * 100));
+    document.getElementById("statsProgress").style.width = `${pct}%`;
+    const d1 = lx.per_class.map(c => `${c.name}:${c.count}`).join(" ");
+    const d2 = nl.per_class.map(c => `${c.name}:${c.count}`).join(" ");
+    document.getElementById("statsDetail").textContent = `Biển: ${bs.total_boxes} | ${d1} | ${d2}`;
+    return;
+  }
+  const selTask = currentTab === "label" ? document.getElementById("labelTaskSelect").value : currentTab;
+  const t = selTask === "xe_bien_so" ? "bien_so" : selTask;
+  const st = tasksMap[t];
+  if (!st) return;
+  document.getElementById("statsTitle").textContent = selTask === "xe_bien_so" ? "Kho ảnh Xe & Biển số" : `Tiến độ: ${st.title}`;
+  document.getElementById("statsNumbers").textContent = `${st.total} ảnh (${st.labeled} đã nhãn / ${st.unlabeled} chưa nhãn)`;
+  const pct = Math.min(100, Math.round((st.labeled / 150) * 100));
+  document.getElementById("statsProgress").style.width = `${pct}%`;
+  document.getElementById("statsDetail").textContent = st.per_class.map(c => `${c.name}: ${c.count}`).join(" | ") || "Chưa có khung nào";
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+
+  const isLabel = tab === "label";
+  document.getElementById("capturePanels").classList.toggle("hidden", isLabel);
+  document.getElementById("labelPanel").classList.toggle("hidden", !isLabel);
+  document.getElementById("liveToolbar").classList.toggle("hidden", isLabel);
+  document.getElementById("labelToolbar").classList.toggle("hidden", !isLabel);
+
+  document.getElementById("panel-o_do").classList.toggle("hidden", tab !== "o_do");
+  document.getElementById("panel-bien_so").classList.toggle("hidden", tab !== "bien_so");
+
+  if (tab !== "o_do") {
+    slotDrawMode = false;
+    document.getElementById("btnSlotDrawMode").classList.remove("active-toggle");
+  }
+  if (tab !== "bien_so" && liveOcrTimer) {
+    toggleLiveOcr(false);
+  }
+  boxes = [];
+  activeCls = 0;
+
+  if (isLabel) {
+    frozen = false;
+    document.getElementById("btnFreeze").classList.remove("active-toggle");
+    document.getElementById("stageTitle").textContent = "Gán nhãn YOLO trực tiếp";
+    document.getElementById("stageHint").textContent = "Kéo chuột vẽ khung | Phím 1-9 đổi lớp | Enter lưu | ←/→ chuyển ảnh";
+    loadGallery();
+  } else {
+    if (!frozen) stageImg.src = "/video_feed";
+    const titles = {
+      o_do: "Camera trực tiếp — Vẽ ô đỗ 4 điểm & Trạng thái",
+      bien_so: "Camera trực tiếp — Biển số & Loại xe (4/7 chỗ / Xe tải / Nhiên liệu)",
+    };
+    const hints = {
+      o_do: "Bật 'Chấm 4 điểm' để click 4 góc tạo ô (Ctrl+Z lùi 1 điểm); tắt để click ô đổi Trống/Có xe",
+      bien_so: "Phím Q: vẽ khung Biển số (tự đọc OCR) | Phím W: vẽ khung Thân xe | Space: chụp & lưu",
+    };
+    document.getElementById("stageTitle").textContent = titles[tab] || "Camera";
+    document.getElementById("stageHint").textContent = hints[tab] || "";
+    if (tab === "o_do") loadSlotsConfig();
+    if (tab === "bien_so" && !liveOcrTimer) toggleLiveOcr(true);
+  }
+  refreshOverview();
+  renderCanvas();
+  updateCurBoxList();
+}
+
+function renderVehicleButtons() {
+  const lx = document.getElementById("loaiXeClasses");
+  lx.innerHTML = "";
+  (taskClasses.loai_xe || []).forEach((name, idx) => {
+    const b = document.createElement("button");
+    b.className = `class-btn ${selectedLoaiXe === idx ? "selected" : ""}`;
+    b.innerHTML = `<span>${name}</span><span class="muted">${idx}</span>`;
+    b.onclick = () => { selectedLoaiXe = idx; renderVehicleButtons(); };
+    lx.appendChild(b);
+  });
+
+  const nl = document.getElementById("nhienLieuClasses");
+  nl.innerHTML = "";
+  (taskClasses.nhien_lieu || []).forEach((name, idx) => {
+    const b = document.createElement("button");
+    b.className = `class-btn ${selectedNhienLieu === idx ? "selected" : ""}`;
+    b.innerHTML = `<span>${name}</span><span class="muted">${idx}</span>`;
+    b.onclick = () => { selectedNhienLieu = idx; renderVehicleButtons(); };
+    nl.appendChild(b);
+  });
+}
+
+// ================= SLOTS (CHAM 4 DIEM + CTRL+Z) =================
+function rectFromPoints(pts) {
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const x1 = Math.min(...xs), x2 = Math.max(...xs);
+  const y1 = Math.min(...ys), y2 = Math.max(...ys);
+  return { xc: (x1 + x2) / 2, yc: (y1 + y2) / 2, w: x2 - x1, h: y2 - y1 };
+}
+
+function slotToPoints(s) {
+  if (s.points && s.points.length === 4) return s.points;
+  return [
+    { x: s.xc - s.w / 2, y: s.yc - s.h / 2 },
+    { x: s.xc + s.w / 2, y: s.yc - s.h / 2 },
+    { x: s.xc + s.w / 2, y: s.yc + s.h / 2 },
+    { x: s.xc - s.w / 2, y: s.yc + s.h / 2 },
+  ];
+}
+
+function pointInPolygon(pt, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i].x, yi = poly[i].y;
+    const xj = poly[j].x, yj = poly[j].y;
+    const intersect = ((yi > pt.y) !== (yj > pt.y)) &&
+      (pt.x < (xj - xi) * (pt.y - yi) / ((yj - yi) || 1e-9) + xi);
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function updateSlotDrawProgress() {
+  document.getElementById("slotDrawProgress").textContent = `${currentSlotPts.length}/4 điểm`;
+}
+
+async function loadSlotsConfig() {
+  const data = await api("/api/slots");
+  parkingSlots = (data.slots || []).map((s, i) => {
+    const pts = slotToPoints(s);
+    const r = rectFromPoints(pts);
+    const isEv = typeof s.is_ev === "boolean" ? s.is_ev : (i === 3 || s.name === "O_4");
+    return {
+      name: s.name || `O_${i + 1}`,
+      points: pts,
+      xc: r.xc, yc: r.yc, w: r.w, h: r.h,
+      state: s.state || 0,
+      is_ev: isEv,
+      zone: s.zone || (isEv ? "xe_dien" : "thuong"),
+    };
+  });
+  currentSlotPts = [];
+  updateSlotDrawProgress();
+  renderSlotList();
+  renderCanvas();
+}
+
+async function saveSlotsConfig() {
+  const clean = parkingSlots.map(({ name, points, xc, yc, w, h, is_ev }) => ({
+    name,
+    points,
+    xc,
+    yc,
+    w,
+    h,
+    is_ev: !!is_ev,
+    zone: is_ev ? "xe_dien" : "thuong",
+  }));
+  await api("/api/slots", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ slots: clean }),
+  });
+  toast(`Đã lưu ${clean.length} ô đỗ (ô 4 mặc định là ô xe điện) vào configs/parking_slots.json`);
+}
+
+function clearSlotsConfig() {
+  parkingSlots = [];
+  currentSlotPts = [];
+  updateSlotDrawProgress();
+  renderSlotList();
+  renderCanvas();
+}
+
+function toggleSlotDrawMode() {
+  slotDrawMode = !slotDrawMode;
+  document.getElementById("btnSlotDrawMode").classList.toggle("active-toggle", slotDrawMode);
+  toast(slotDrawMode
+    ? "Click lần lượt 4 góc tạo 1 ô đỗ (điểm thứ 5 tự qua ô mới, Ctrl+Z lùi 1 điểm)"
+    : "Đã tắt vẽ ô: click vào ô để đổi Trống / Có xe");
+  renderCanvas();
+}
+
+function undoSlotPoint() {
+  if (currentSlotPts.length > 0) {
+    currentSlotPts.pop();
+  } else if (parkingSlots.length > 0) {
+    const last = parkingSlots.pop();
+    currentSlotPts = last.points.slice(0, 3);
+    renderSlotList();
+  } else {
+    toast("Không còn điểm nào để lùi");
+    return;
+  }
+  updateSlotDrawProgress();
+  renderCanvas();
+}
+
+function renderSlotList() {
+  const el = document.getElementById("slotList");
+  el.innerHTML = "";
+  if (!parkingSlots.length) {
+    el.innerHTML = `<span class="muted">Chưa có ô đỗ nào (ô 4 mặc định là ô xe điện).</span>`;
+    return;
+  }
+  parkingSlots.forEach((s) => {
+    const pill = document.createElement("span");
+    pill.className = `slot-pill ${s.state === 1 ? "occ" : "empty"}`;
+    if (s.is_ev && s.state === 0) {
+      pill.style.borderColor = "#06b6d4";
+      pill.style.color = "#67e8f9";
+      pill.style.background = "rgba(6,182,212,0.16)";
+    }
+    const evTag = s.is_ev ? " ⚡Xe điện" : "";
+    pill.innerHTML = `<span>${s.name}${evTag}: ${s.state === 1 ? "Có xe" : "Trống"}</span>`;
+    pill.onclick = () => { s.state = s.state === 1 ? 0 : 1; renderSlotList(); renderCanvas(); };
+    const evBtn = document.createElement("button");
+    evBtn.textContent = "⚡";
+    evBtn.title = "Bật/tắt ô sạc xe điện";
+    evBtn.style.cssText = "padding:0 4px;font-size:11px;border-radius:4px;";
+    evBtn.onclick = (e) => {
+      e.stopPropagation();
+      s.is_ev = !s.is_ev;
+      s.zone = s.is_ev ? "xe_dien" : "thuong";
+      renderSlotList();
+      renderCanvas();
+    };
+    pill.appendChild(evBtn);
+    el.appendChild(pill);
+  });
+}
+
+// ================= BIEN SO: OCR =================
+async function runOcrForBox(box, targetInputId, imageTask = null, imageName = null) {
+  const payload = { box };
+  if (imageTask && imageName) {
+    payload.task = imageTask;
+    payload.image_name = imageName;
+  }
+  try {
+    const res = await api("/api/ocr_plate", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(payload),
+    });
+    if (res.ok) {
+      const txt = res.plate_text || "";
+      box.text = txt;
+      if (targetInputId && txt) {
+        document.getElementById(targetInputId).value = txt;
+      }
+      if (currentTab === "bien_so") updateLivePlateBadge(txt);
+      renderCanvas();
+      updateCurBoxList();
+      if (txt) toast(`Nhận diện biển: ${txt}`);
+      else toast("Không đọc rõ chữ trong khung, bạn có thể nhập tay ở ô Biển số OCR");
+    }
+  } catch {}
+}
+
+async function runManualOcr() {
+  if (boxes.length) {
+    await runOcrForBox(boxes[boxes.length - 1], "plateTextInput");
+    return;
+  }
+  const res = await api("/api/ocr_plate", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({}),
+  });
+  if (res.ok) {
+    liveOcrDetections = res.detections || [];
+    liveCarDetections = res.car_detections || [];
+    if (res.plate_text) document.getElementById("plateTextInput").value = res.plate_text;
+    updateLivePlateBadge(res.plate_text || "");
+    renderCanvas();
+    toast(res.plate_text ? `Đọc được biển: ${res.plate_text}` : (liveOcrDetections.length ? "YOLO thấy khung biển nhưng chưa đọc rõ chữ" : "Chưa thấy biển số rõ"));
+  }
+}
+
+async function runOcrOnEditImage() {
+  if (editIndex < 0 || editIndex >= galleryItems.length) return;
+  const task = document.getElementById("labelTaskSelect").value;
+  const item = galleryItems[editIndex];
+  const plateBoxes = boxes.filter(b => b.role !== "car");
+  const box = plateBoxes.length ? plateBoxes[plateBoxes.length - 1] : null;
+  const res = await api("/api/ocr_plate", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ task, image_name: item.name, box }),
+  });
+  if (res.ok && res.plate_text) {
+    if (box) box.text = res.plate_text;
+    else if (res.detections && res.detections.length) {
+      res.detections.forEach(d => boxes.push({ cls: 0, role: "plate", xc: d.xc, yc: d.yc, w: d.w, h: d.h, text: d.text }));
+    }
+    document.getElementById("editPlateText").value = res.plate_text;
+    renderCanvas();
+    toast(`YOLO+OCR: ${res.plate_text}`);
+  } else {
+    toast("Chưa đọc được chữ biển số");
+  }
+}
+
+function updateLivePlateBadge(txt) {
+  const b = document.getElementById("livePlateBadge");
+  if (txt) {
+    b.textContent = txt;
+    b.classList.remove("hidden");
+  } else {
+    b.classList.add("hidden");
+  }
+}
+
+async function toggleLiveOcr(forceState = null) {
+  const next = forceState !== null ? forceState : !liveOcrTimer;
+  const btn = document.getElementById("btnLiveOcr");
+  if (!next) {
+    if (liveOcrTimer) clearInterval(liveOcrTimer);
+    liveOcrTimer = null;
+    liveOcrDetections = [];
+    liveCarDetections = [];
+    btn.classList.remove("active-toggle");
+    btn.textContent = "🔍 Tự nhận diện (YOLO + OCR)";
+    try {
+      await api("/api/live_ai", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ enabled: false }),
+      });
+    } catch {}
+    renderCanvas();
+    return;
+  }
+
+  btn.classList.add("active-toggle");
+  btn.textContent = "⏹ Đang bám biển (Real-time)...";
+  liveOcrDetections = [];
+  liveCarDetections = [];
+  renderCanvas();
+
+  try {
+    await api("/api/live_ai", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ enabled: true }),
+    });
+  } catch {}
+
+  const tick = async () => {
+    if (liveOcrBusy || currentTab !== "bien_so") return;
+    liveOcrBusy = true;
+    try {
+      const st = await api("/api/live_ai/state");
+      if (st && st.enabled) {
+        btn.textContent = `⏹ Đang bám biển (${st.ai_fps || 0} AI FPS)...`;
+        const hasManualPlate = boxes.some(b => b.role !== "car");
+        if (!hasManualPlate && document.activeElement !== document.getElementById("plateTextInput")) {
+          document.getElementById("plateTextInput").value = st.plate_text || "";
+          updateLivePlateBadge(st.plate_text || "");
+        }
+      }
+    } catch {}
+    liveOcrBusy = false;
+  };
+  tick();
+  liveOcrTimer = setInterval(tick, 250);
+}
+
+// ================= CANVAS INTERACTION =================
+function getNormPt(e) {
+  const r = canvas.getBoundingClientRect();
+  return {
+    x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)),
+    y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)),
+  };
+}
+
+canvas.addEventListener("mousedown", (e) => {
+  if (e.button !== 0) return;
+  const pt = getNormPt(e);
+
+  if (currentTab === "o_do") {
+    if (slotDrawMode) {
+      // Cham tung diem: diem 1..4 -> hoan thanh 1 o; diem 5 -> bat dau o moi
+      currentSlotPts.push(pt);
+      if (currentSlotPts.length === 4) {
+        const pts = currentSlotPts.slice();
+        const r = rectFromPoints(pts);
+        const idx = parkingSlots.length;
+        const isEv = idx === 3;
+        parkingSlots.push({
+          name: `O_${idx + 1}`,
+          points: pts,
+          xc: r.xc, yc: r.yc, w: r.w, h: r.h,
+          state: 0,
+          is_ev: isEv,
+          zone: isEv ? "xe_dien" : "thuong",
+        });
+        currentSlotPts = [];
+        renderSlotList();
+        const created = parkingSlots[parkingSlots.length - 1];
+        toast(`Đã xong ${created.name}${created.is_ev ? " (Ô xe điện)" : ""}! Click tiếp để bắt đầu ô mới.`);
+      }
+      updateSlotDrawProgress();
+      renderCanvas();
+      return;
+    }
+    // Click vao da giac o do de doi trang thai trong / co xe
+    for (let i = parkingSlots.length - 1; i >= 0; i--) {
+      if (pointInPolygon(pt, parkingSlots[i].points)) {
+        parkingSlots[i].state = parkingSlots[i].state === 1 ? 0 : 1;
+        renderSlotList();
+        renderCanvas();
+        return;
+      }
+    }
+    return;
+  }
+
+  drawing = true;
+  startPt = pt;
+  previewBox = null;
+});
+
+canvas.addEventListener("mousemove", (e) => {
+  const pt = getNormPt(e);
+  if (currentTab === "o_do" && slotDrawMode) {
+    hoverPt = pt;
+    if (currentSlotPts.length > 0) renderCanvas();
+    return;
+  }
+  if (!drawing || !startPt) return;
+  const x1 = Math.min(startPt.x, pt.x), x2 = Math.max(startPt.x, pt.x);
+  const y1 = Math.min(startPt.y, pt.y), y2 = Math.max(startPt.y, pt.y);
+  const activeRole = currentTab === "bien_so"
+    ? drawRole
+    : ((currentTab === "label" && document.getElementById("labelTaskSelect").value === "xe_bien_so") ? editRole : undefined);
+  previewBox = {
+    cls: activeCls,
+    role: activeRole,
+    xc: (x1 + x2) / 2,
+    yc: (y1 + y2) / 2,
+    w: x2 - x1,
+    h: y2 - y1,
+  };
+  renderCanvas();
+});
+
+window.addEventListener("mouseup", () => {
+  if (!drawing) return;
+  drawing = false;
+  if (previewBox && previewBox.w > 0.015 && previewBox.h > 0.015) {
+    const newBox = { ...previewBox };
+    boxes.push(newBox);
+    updateCurBoxList();
+    // Neu la khung bien_so -> tu dong doc chu bien so trong khung vua ve
+    if (currentTab === "bien_so" && newBox.role !== "car") {
+      runOcrForBox(newBox, "plateTextInput");
+    } else if (currentTab === "label" && document.getElementById("labelTaskSelect").value === "xe_bien_so" && newBox.role !== "car" && editIndex >= 0) {
+      runOcrForBox(newBox, "editPlateText", "xe_bien_so", galleryItems[editIndex].name);
+    }
+  }
+  previewBox = null;
+  startPt = null;
+  renderCanvas();
+});
+
+canvas.addEventListener("contextmenu", (e) => {
+  e.preventDefault();
+  const pt = getNormPt(e);
+  if (currentTab === "o_do") {
+    for (let i = parkingSlots.length - 1; i >= 0; i--) {
+      if (pointInPolygon(pt, parkingSlots[i].points)) {
+        parkingSlots.splice(i, 1);
+        renderSlotList();
+        renderCanvas();
+        return;
+      }
+    }
+  } else {
+    for (let i = boxes.length - 1; i >= 0; i--) {
+      const b = boxes[i];
+      if (Math.abs(pt.x - b.xc) <= b.w / 2 && Math.abs(pt.y - b.yc) <= b.h / 2) {
+        boxes.splice(i, 1);
+        updateCurBoxList();
+        renderCanvas();
+        return;
+      }
+    }
+  }
+});
+
+function clearBoxes() {
+  boxes = [];
+  updateCurBoxList();
+  renderCanvas();
+}
+
+function updateCurBoxList() {
+  const cnt = document.getElementById("curBoxCount");
+  const el = document.getElementById("curBoxList");
+  cnt.textContent = `${boxes.length} khung`;
+  if (!boxes.length) {
+    el.textContent = "Chưa vẽ khung nào (nếu chụp không có khung, ảnh sẽ vào mục 'Chưa gán nhãn' ở Tab 4).";
+    return;
+  }
+  el.innerHTML = boxes.map((b, i) => {
+    const tag = currentTab === "bien_so" ? (b.role === "car" ? "Thân xe" : "Biển số") : `lớp ${b.cls}`;
+    return `<div class="row" style="justify-content:space-between;margin-bottom:4px;">
+      <span>#${i + 1}: ${tag}${b.text ? ` [${b.text}]` : ""} (${Math.round(b.w * 100)}%x${Math.round(b.h * 100)}%)</span>
+      <button onclick="boxes.splice(${i},1);updateCurBoxList();renderCanvas();" style="padding:2px 6px;">Xóa</button>
+    </div>`;
+  }).join("");
+}
+
+function drawLabelPill(x, y, text, bgColor, textColor = "#0f172a") {
+  ctx.font = "bold 13px sans-serif";
+  const tw = ctx.measureText(text).width + 12;
+  const ly = y >= 22 ? y - 22 : y + 2;
+  ctx.fillStyle = bgColor;
+  ctx.fillRect(x, ly, tw, 22);
+  ctx.fillStyle = textColor;
+  ctx.fillText(text, x + 6, ly + 15);
+}
+
+function renderCanvas() {
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // 1. Ve da giac 4 diem cua O DO
+  if (currentTab === "o_do") {
+    parkingSlots.forEach((s) => {
+      const pts = s.points;
+      const col = s.state === 1 ? "#ef4444" : (s.is_ev ? "#06b6d4" : "#22c55e");
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x * W, pts[0].y * H);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x * W, pts[i].y * H);
+      ctx.closePath();
+      ctx.fillStyle = s.state === 1
+        ? "rgba(239,68,68,0.22)"
+        : (s.is_ev ? "rgba(6,182,212,0.18)" : "rgba(34,197,94,0.16)");
+      ctx.fill();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      pts.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(p.x * W, p.y * H, 4, 0, Math.PI * 2);
+        ctx.fillStyle = col;
+        ctx.fill();
+      });
+
+      const cx = (pts.reduce((a, p) => a + p.x, 0) / 4) * W;
+      const cy = (pts.reduce((a, p) => a + p.y, 0) / 4) * H;
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 12px sans-serif";
+      const titleLine = s.is_ev ? `${s.name} ⚡ Xe điện` : s.name;
+      const stateLine = s.state === 1 ? "co_xe" : "o_trong";
+      ctx.fillText(titleLine, cx, cy - 3);
+      ctx.fillStyle = col;
+      ctx.fillText(stateLine, cx, cy + 13);
+      ctx.restore();
+    });
+
+    // Cac diem dang cham do cho o moi
+    if (currentSlotPts.length > 0) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(currentSlotPts[0].x * W, currentSlotPts[0].y * H);
+      for (let i = 1; i < currentSlotPts.length; i++) {
+        ctx.lineTo(currentSlotPts[i].x * W, currentSlotPts[i].y * H);
+      }
+      if (hoverPt) ctx.lineTo(hoverPt.x * W, hoverPt.y * H);
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([6, 4]);
+      ctx.stroke();
+      ctx.restore();
+
+      currentSlotPts.forEach((p, idx) => {
+        ctx.beginPath();
+        ctx.arc(p.x * W, p.y * H, 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#38bdf8";
+        ctx.fill();
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 11px sans-serif";
+        ctx.fillText(String(idx + 1), p.x * W - 3, p.y * H + 4);
+      });
+    }
+  }
+
+  // 2. Ve Live YOLO + OCR detections tren Tab Bien so (neu co)
+  if (currentTab === "bien_so" && liveOcrDetections.length) {
+    liveOcrDetections.forEach((d) => {
+      const x = (d.xc - d.w / 2) * W, y = (d.yc - d.h / 2) * H;
+      const bw = d.w * W, bh = d.h * H;
+      ctx.save();
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([5, 3]);
+      ctx.strokeRect(x, y, bw, bh);
+      const tag = d.source === "yolo+ocr" ? "YOLO" : "OCR";
+      drawLabelPill(x, y, d.text ? `${tag}: ${d.text}` : `${tag}: Bien so`, "#f59e0b", "#0f172a");
+      ctx.restore();
+    });
+  }
+  if (currentTab === "bien_so" && liveCarDetections.length) {
+    liveCarDetections.forEach((d) => {
+      const x = (d.xc - d.w / 2) * W, y = (d.yc - d.h / 2) * H;
+      const bw = d.w * W, bh = d.h * H;
+      ctx.save();
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 3]);
+      ctx.strokeRect(x, y, bw, bh);
+      drawLabelPill(x, y + bh, `YOLO: ${d.name} (${Math.round(d.conf * 100)}%)`, "#38bdf8", "#0f172a");
+      ctx.restore();
+    });
+  }
+
+  // 3. Ve cac khung bbox chinh (co kem so bien so hoac loai xe + nhien lieu)
+  const labelTask = document.getElementById("labelTaskSelect").value;
+  const isUnifiedLabeler = currentTab === "label" && labelTask === "xe_bien_so";
+  const typedPlate = currentTab === "bien_so"
+    ? document.getElementById("plateTextInput").value.trim()
+    : (currentTab === "label" ? document.getElementById("editPlateText").value.trim() : "");
+
+  const labelNames = currentTab === "label"
+    ? (taskClasses[labelTask] || [])
+    : (taskClasses[currentTab] || []);
+  const lxSel = isUnifiedLabeler ? editLoaiXe : selectedLoaiXe;
+  const nlSel = isUnifiedLabeler ? editNhienLieu : selectedNhienLieu;
+  const carComboName = `${(taskClasses.loai_xe || [])[lxSel] || ""} + ${(taskClasses.nhien_lieu || [])[nlSel] || ""}`;
+
+  const drawB = (b, dashed = false) => {
+    const x = (b.xc - b.w / 2) * W, y = (b.yc - b.h / 2) * H;
+    const bw = b.w * W, bh = b.h * H;
+    const isCarBox = (currentTab === "bien_so" || isUnifiedLabeler) && b.role === "car";
+    const col = isCarBox ? "#3b82f6" : COLORS[b.cls % COLORS.length];
+    ctx.save();
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 2.5;
+    if (dashed) ctx.setLineDash([6, 4]);
+    ctx.strokeRect(x, y, bw, bh);
+
+    let lbl = isCarBox ? carComboName : (isUnifiedLabeler ? "bien_so" : (labelNames[b.cls] || `lop_${b.cls}`));
+    if ((currentTab === "bien_so" && !isCarBox) || (isUnifiedLabeler && !isCarBox)) {
+      const plateStr = (b.text || typedPlate || "").trim();
+      if (plateStr) lbl = `${lbl}: ${plateStr}`;
+    }
+    drawLabelPill(x, y, lbl, col, "#0f172a");
+    ctx.restore();
+  };
+
+  boxes.forEach(b => drawB(b, false));
+  if (previewBox) drawB(previewBox, true);
+}
+
+// ================= CAPTURE =================
+async function captureNow(forceEmpty = false) {
+  if (currentTab === "label") return;
+  let tasks = [];
+  let annotations = {};
+  const autoCenter = document.getElementById("chkAutoCenterBox").checked;
+  const keepBox = document.getElementById("chkKeepBox").checked;
+  let plateText = "";
+
+  if (currentTab === "o_do") {
+    tasks = ["o_do"];
+    if (forceEmpty) {
+      annotations.o_do = [];
+    } else if (parkingSlots.length) {
+      annotations.o_do = parkingSlots.map(s => ({ cls: s.state, xc: s.xc, yc: s.yc, w: s.w, h: s.h }));
+    } else if (boxes.length) {
+      annotations.o_do = boxes;
+    }
+  } else if (currentTab === "bien_so") {
+    const saveBS = document.getElementById("chkSaveBienSo").checked;
+    const saveLX = document.getElementById("chkSaveLoaiXe").checked;
+    const saveNL = document.getElementById("chkSaveNhienLieu").checked;
+    if (!saveBS && !saveLX && !saveNL) {
+      toast("Hãy chọn ít nhất 1 mục: Biển số / Loại xe / Nhiên liệu");
+      return;
+    }
+    if (saveBS) tasks.push("bien_so");
+    if (saveLX) tasks.push("loai_xe");
+    if (saveNL) tasks.push("nhien_lieu");
+
+    plateText = document.getElementById("plateTextInput").value.trim();
+    const plateBoxes = boxes.filter(b => b.role !== "car");
+    const carBoxes = boxes.filter(b => b.role === "car");
+
+    if (forceEmpty) {
+      if (saveBS) annotations.bien_so = [];
+      if (saveLX) annotations.loai_xe = [];
+      if (saveNL) annotations.nhien_lieu = [];
+    } else {
+      if (saveBS) {
+        if (plateBoxes.length) {
+          annotations.bien_so = plateBoxes.map(b => ({ cls: 0, xc: b.xc, yc: b.yc, w: b.w, h: b.h }));
+        } else if (!liveOcrTimer && liveOcrDetections.length) {
+          annotations.bien_so = liveOcrDetections.map(d => ({ cls: 0, xc: d.xc, yc: d.yc, w: d.w, h: d.h }));
+          if (!plateText) plateText = liveOcrDetections[0].text || "";
+        } else if (!liveOcrTimer && autoCenter) {
+          annotations.bien_so = [{ cls: 0, xc: 0.5, yc: 0.5, w: 0.7, h: 0.45 }];
+        }
+      }
+      const baseCar = carBoxes.length
+        ? carBoxes
+        : (autoCenter ? [{ xc: 0.5, yc: 0.5, w: 0.85, h: 0.85 }] : []);
+      if (saveLX) annotations.loai_xe = baseCar.map(b => ({ cls: selectedLoaiXe, xc: b.xc, yc: b.yc, w: b.w, h: b.h }));
+      if (saveNL) annotations.nhien_lieu = baseCar.map(b => ({ cls: selectedNhienLieu, xc: b.xc, yc: b.yc, w: b.w, h: b.h }));
+    }
+  }
+
+  const res = await api("/api/capture", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      tasks,
+      annotations,
+      mark_empty: forceEmpty,
+      plate_text: plateText,
+      auto_ocr_plate: currentTab === "bien_so" && !!liveOcrTimer && !forceEmpty,
+      loai_xe_name: (taskClasses.loai_xe || [])[selectedLoaiXe] || "",
+      nhien_lieu_name: (taskClasses.nhien_lieu || [])[selectedNhienLieu] || "",
+      prefix: currentTab,
+    }),
+  });
+  if (!res.ok) {
+    toast(res.error || "Lỗi chụp ảnh");
+    return;
+  }
+  const summary = res.saved.map(s => `${s.task} (${s.n_boxes} khung)`).join(" + ");
+  toast(`Đã lưu: ${summary}`);
+  if (!keepBox && !forceEmpty && currentTab !== "o_do") {
+    boxes = [];
+    updateCurBoxList();
+    renderCanvas();
+  }
+  if (frozen) toggleFreeze();
+  refreshOverview();
+}
+
+function captureEmptySample() { captureNow(true); }
+
+function toggleAutoCapture() {
+  const btn = document.getElementById("btnAutoCap");
+  if (autoTimer) {
+    clearInterval(autoTimer);
+    autoTimer = null;
+    btn.classList.remove("active-toggle");
+    btn.textContent = "▶ Tự chụp mỗi";
+  } else {
+    const ms = parseInt(document.getElementById("autoInterval").value, 10);
+    btn.classList.add("active-toggle");
+    btn.textContent = "⏹ Đang tự chụp...";
+    captureNow();
+    autoTimer = setInterval(() => captureNow(), ms);
+  }
+}
+
+async function uploadFiles(files) {
+  if (!files || !files.length || currentTab === "label") return;
+  const targetTask = currentTab === "bien_so" ? "bien_so" : currentTab;
+
+  let okCnt = 0;
+  for (const f of files) {
+    const b64 = await new Promise((resolve) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.readAsDataURL(f);
+    });
+    const res = await api("/api/upload", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ task: targetTask, image_base64: b64 }),
+    });
+    if (res.ok) okCnt++;
+  }
+  document.getElementById("uploadInput").value = "";
+  toast(`Đã tải lên ${okCnt} ảnh (1 ảnh/lần, không trùng lặp)`);
+  refreshOverview();
+}
+
+// ================= TAB 3: GALLERY & LABELER =================
+function renderEditVehicleButtons() {
+  const lx = document.getElementById("editLoaiXeClasses");
+  lx.innerHTML = "";
+  (taskClasses.loai_xe || []).forEach((name, idx) => {
+    const b = document.createElement("button");
+    b.className = `class-btn ${editLoaiXe === idx ? "selected" : ""}`;
+    b.innerHTML = `<span>${name}</span><span class="muted">${idx}</span>`;
+    b.onclick = () => { editLoaiXe = idx; renderEditVehicleButtons(); renderCanvas(); };
+    lx.appendChild(b);
+  });
+
+  const nl = document.getElementById("editNhienLieuClasses");
+  nl.innerHTML = "";
+  (taskClasses.nhien_lieu || []).forEach((name, idx) => {
+    const b = document.createElement("button");
+    b.className = `class-btn ${editNhienLieu === idx ? "selected" : ""}`;
+    b.innerHTML = `<span>${name}</span><span class="muted">${idx}</span>`;
+    b.onclick = () => { editNhienLieu = idx; renderEditVehicleButtons(); renderCanvas(); };
+    nl.appendChild(b);
+  });
+}
+
+async function loadGallery() {
+  const task = document.getElementById("labelTaskSelect").value;
+  const filter = document.getElementById("labelFilterSelect").value;
+  const data = await api(`/api/dataset/${task}?filter=${filter}`);
+  const isUnified = task === "xe_bien_so";
+  if (isUnified) {
+    taskClasses.loai_xe = data.loai_xe_classes || taskClasses.loai_xe;
+    taskClasses.nhien_lieu = data.nhien_lieu_classes || taskClasses.nhien_lieu;
+  } else {
+    taskClasses[task] = data.classes;
+  }
+  galleryItems = data.items || [];
+  document.getElementById("galleryCount").textContent = `${galleryItems.length} ảnh`;
+  document.getElementById("editUnifiedMeta").classList.toggle("hidden", !isUnified);
+  document.getElementById("editOdoClassRow").classList.toggle("hidden", isUnified);
+  if (isUnified) {
+    renderEditVehicleButtons();
+  } else {
+    renderLabelClassButtons(data.classes);
+  }
+  renderGalleryGrid();
+  if (galleryItems.length) {
+    selectEditImage(0);
+  } else {
+    editIndex = -1;
+    boxes = [];
+    document.getElementById("editFileName").textContent = "Không có ảnh nào";
+    stageImg.src = "";
+    renderCanvas();
+  }
+  refreshOverview();
+}
+
+function renderLabelClassButtons(classes) {
+  const el = document.getElementById("labelClassButtons");
+  el.innerHTML = "";
+  classes.forEach((name, idx) => {
+    const b = document.createElement("button");
+    b.className = `class-btn ${activeCls === idx ? "selected" : ""}`;
+    b.style.borderLeft = `4px solid ${COLORS[idx % COLORS.length]}`;
+    b.innerHTML = `<span>${name}</span><span class="muted">${idx + 1}</span>`;
+    b.onclick = () => { activeCls = idx; renderLabelClassButtons(classes); };
+    el.appendChild(b);
+  });
+}
+
+function renderGalleryGrid() {
+  const task = document.getElementById("labelTaskSelect").value;
+  const grid = document.getElementById("galleryGrid");
+  grid.innerHTML = "";
+  galleryItems.slice(0, 120).forEach((it, idx) => {
+    const div = document.createElement("div");
+    div.className = `thumb ${idx === editIndex ? "active" : ""}`;
+    let leftText = it.name.slice(-11);
+    let rightTag = `<span class="${it.has_label ? "tag-ok" : "tag-wait"}">${it.has_label ? it.n_boxes + " khung" : "Chưa nhãn"}</span>`;
+    if (task === "xe_bien_so") {
+      leftText = it.plate_text ? `<b>${it.plate_text}</b>` : `<span class="tag-wait">Chưa có biển</span>`;
+      const metaParts = [it.loai_xe, it.nhien_lieu].filter(Boolean).join(" · ");
+      rightTag = `<span class="${it.has_label ? "tag-ok" : "tag-wait"}">${metaParts || (it.has_label ? it.n_boxes + " khung" : "Chưa nhãn")}</span>`;
+    }
+    div.innerHTML = `
+      <img loading="lazy" src="/api/image/${task}/${encodeURIComponent(it.name)}" alt="">
+      <div class="thumb-tag">
+        <span>${leftText}</span>
+        ${rightTag}
+      </div>`;
+    div.onclick = () => selectEditImage(idx);
+    grid.appendChild(div);
+  });
+}
+
+async function selectEditImage(idx) {
+  if (idx < 0 || idx >= galleryItems.length) return;
+  editIndex = idx;
+  const task = document.getElementById("labelTaskSelect").value;
+  const item = galleryItems[idx];
+  document.getElementById("editFileName").textContent = `${item.name} (${idx + 1}/${galleryItems.length})`;
+  stageImg.src = `/api/image/${task}/${encodeURIComponent(item.name)}?t=${Date.now()}`;
+  const lbl = await api(`/api/label/${task}/${encodeURIComponent(item.name)}`);
+  if (task === "xe_bien_so") {
+    const pt = lbl.plate_text || "";
+    document.getElementById("editPlateText").value = pt;
+    editLoaiXe = lbl.loai_xe_idx || 0;
+    editNhienLieu = lbl.nhien_lieu_idx || 0;
+    renderEditVehicleButtons();
+    const pBoxes = (lbl.plate_boxes || []).map(b => ({ ...b, role: "plate", text: pt }));
+    const cBoxes = (lbl.car_boxes || []).map(b => ({ ...b, role: "car" }));
+    boxes = [...pBoxes, ...cBoxes];
+  } else {
+    boxes = lbl.boxes || [];
+  }
+  renderGalleryGrid();
+  renderCanvas();
+}
+
+async function saveCurrentLabel() {
+  if (editIndex < 0 || editIndex >= galleryItems.length) return;
+  const task = document.getElementById("labelTaskSelect").value;
+  const item = galleryItems[editIndex];
+  let payload;
+  if (task === "xe_bien_so") {
+    const pt = document.getElementById("editPlateText").value.trim();
+    const plate_boxes = boxes.filter(b => b.role !== "car").map(b => ({ cls: 0, xc: b.xc, yc: b.yc, w: b.w, h: b.h }));
+    const car_boxes = boxes.filter(b => b.role === "car").map(b => ({ cls: 0, xc: b.xc, yc: b.yc, w: b.w, h: b.h }));
+    payload = {
+      plate_boxes,
+      car_boxes,
+      plate_text: pt,
+      loai_xe_idx: editLoaiXe,
+      nhien_lieu_idx: editNhienLieu,
+    };
+    item.plate_text = pt;
+    item.loai_xe = (taskClasses.loai_xe || [])[editLoaiXe] || "";
+    item.nhien_lieu = (taskClasses.nhien_lieu || [])[editNhienLieu] || "";
+  } else {
+    payload = { boxes };
+  }
+  const res = await api(`/api/label/${task}/${encodeURIComponent(item.name)}`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(payload),
+  });
+  if (res.ok) {
+    item.has_label = true;
+    item.n_boxes = boxes.length;
+    toast(`Đã lưu thông tin & nhãn cho ${item.name}`);
+    renderGalleryGrid();
+    refreshOverview();
+  }
+}
+
+async function deleteCurrentImage() {
+  if (editIndex < 0 || editIndex >= galleryItems.length) return;
+  const task = document.getElementById("labelTaskSelect").value;
+  const item = galleryItems[editIndex];
+  const res = await api(`/api/image/${task}/${encodeURIComponent(item.name)}`, { method: "DELETE" });
+  if (res.ok) {
+    toast(`Đã xóa ${item.name}`);
+    await loadGallery();
+  }
+}
+
+function prevEdit() { if (editIndex > 0) selectEditImage(editIndex - 1); }
+function nextEdit() { if (editIndex + 1 < galleryItems.length) selectEditImage(editIndex + 1); }
+
+// ================= PHIM TAT =================
+window.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && currentTab === "o_do") {
+    e.preventDefault();
+    undoSlotPoint();
+    return;
+  }
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+  if (e.code === "Space") {
+    e.preventDefault();
+    captureNow();
+  } else if (e.key === "q" || e.key === "Q") {
+    if (currentTab === "bien_so") setDrawRole("plate");
+    else if (currentTab === "label" && document.getElementById("labelTaskSelect").value === "xe_bien_so") setEditRole("plate");
+  } else if (e.key === "w" || e.key === "W") {
+    if (currentTab === "bien_so") setDrawRole("car");
+    else if (currentTab === "label" && document.getElementById("labelTaskSelect").value === "xe_bien_so") setEditRole("car");
+  } else if (e.key === "r" || e.key === "R") {
+    clearBoxes();
+  } else if (currentTab === "label") {
+    if (e.key === "Enter") { e.preventDefault(); saveCurrentLabel(); }
+    else if (e.key === "ArrowLeft") prevEdit();
+    else if (e.key === "ArrowRight") nextEdit();
+    else if (e.key === "Delete") deleteCurrentImage();
+    else if (/^[1-9]$/.test(e.key)) {
+      const task = document.getElementById("labelTaskSelect").value;
+      const idx = parseInt(e.key, 10) - 1;
+      if (idx < (taskClasses[task] || []).length) {
+        activeCls = idx;
+        renderLabelClassButtons(taskClasses[task]);
+      }
+    }
+  }
+});
+
+// Khoi tao
+scanCameras();
+loadSlotsConfig();
+refreshOverview();
+</script>
+</body>
+</html>

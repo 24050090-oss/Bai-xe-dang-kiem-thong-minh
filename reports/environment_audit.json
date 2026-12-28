@@ -1,0 +1,79 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "executable": "D:\\BDU\\27TH02\\hk1-nam3\\he-thong-thong-minh\\ck-httm\\.venv_ai\\Scripts\\python.exe",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu_threads": 20,
+  "ram_gb": 16.78,
+  "disk_free_gb": 125.05,
+  "disk_total_gb": 237.08,
+  "packages": {
+    "torch": {
+      "installed": true,
+      "version": "2.6.0+cu124",
+      "cuda_available": true,
+      "device_count": 1,
+      "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "vram_gb": 4.29
+    },
+    "torchvision": {
+      "installed": true,
+      "version": "0.21.0+cu124"
+    },
+    "ultralytics": {
+      "installed": true,
+      "version": "8.4.255"
+    },
+    "cv2": {
+      "installed": true,
+      "version": "5.1.0"
+    },
+    "onnxruntime": {
+      "installed": true,
+      "version": "1.32.0"
+    },
+    "rapidocr_onnxruntime": {
+      "installed": true,
+      "version": "installed"
+    },
+    "paddleocr": {
+      "installed": false,
+      "error": "ModuleNotFoundError: No module named 'paddleocr'"
+    },
+    "imagehash": {
+      "installed": true,
+      "version": "5.0.3"
+    },
+    "PIL": {
+      "installed": true,
+      "version": "13.0.0"
+    }
+  },
+  "recommended_config": {
+    "yolo_model": "yolo11n.pt",
+    "imgsz": 640,
+    "batch": 4,
+    "device": "0",
+    "amp": true,
+    "ocr_batch": 32,
+    "note": "4GB VRAM: ưu tiên yolo11n imgsz=640 batch=4 (hoặc imgsz=960 batch=2)"
+  },
+  "cameras": [
+    {
+      "index": 0,
+      "available": true
+    },
+    {
+      "index": 1,
+      "available": false
+    },
+    {
+      "index": 2,
+      "available": false
+    }
+  ],
+  "backend_api": {
+    "ok": true,
+    "db_healthy": true
+  },
+  "sqlite_db_exists": true
+}

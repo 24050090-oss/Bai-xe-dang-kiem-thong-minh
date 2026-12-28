@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CK-HTTM | Quản Trị Admin</title>
+  <style>
+    :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --err:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+    body { background:var(--bg); color:var(--text); }
+    header { background:#0f172a; border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .brand { font-size:18px; font-weight:700; color:var(--accent); }
+    nav a { color:var(--text); text-decoration:none; padding:8px 14px; border-radius:8px; margin-left:6px; background:#1e293b; font-size:14px; }
+    nav a.active { background:var(--accent); color:#0f172a; font-weight:700; }
+    main { max-width:1440px; margin:0 auto; padding:20px; display:grid; gap:18px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(440px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    h2 { font-size:16px; margin-bottom:12px; color:var(--accent); }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:8px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-weight:600; }
+    input, select, button { background:#1e293b; color:var(--text); border:1px solid #334155; border-radius:8px; padding:7px 11px; font-size:13px; }
+    button { cursor:pointer; font-weight:600; }
+    .btn-primary { background:var(--accent); color:#0f172a; border:none; }
+    .btn-danger { background:var(--err); color:#fff; border:none; }
+    .btn-ok { background:var(--ok); color:#052e16; border:none; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .badge { padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:#1e293b; }
+    #toast { font-size:13px; color:var(--ok); min-height:20px; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">CK-HTTM • Trung Tâm Quản Trị Admin</div>
+  <nav>
+    <a href="/dashboard">Dashboard Camera</a>
+    <a href="/admin" class="active">Quản trị Admin</a>
+    <a href="/owner">Chủ xe & Đăng ký</a>
+  </nav>
+</header>
+
+<main>
+  <div id="toast"></div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Trạng thái 4 Ô Đỗ & Điều phối thủ công</h2>
+      <table id="slotsTable"><thead><tr><th>Ô</th><th>Loại</th><th>Trạng thái</th><th>Biển số</th><th>Cảm biến</th></tr></thead><tbody></tbody></table>
+      <div class="row" style="margin-top:12px;">
+        <input id="manualPlate" placeholder="Nhập biển số xác minh (VD: 93a123.45)" style="flex:1" />
+        <button class="btn-primary" onclick="manualEntry()">Xác minh & Mở cổng vào</button>
+        <button class="btn-ok" onclick="manualExit()">Xác nhận xe ra</button>
+      </div>
+      <div class="row">
+        <input id="overridePlate" placeholder="Biển số đỗ sai ô" style="flex:1" />
+        <select id="overrideSlot"><option value="P01">P01</option><option value="P02">P02</option><option value="P03">P03</option><option value="P04">P04</option></select>
+        <button onclick="overrideSlot()">Xác nhận chuyển ô</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>ESP32-S3 & Giám sát An toàn (Cháy / Khói / CO / Trạm sạc P04)</h2>
+      <div id="espBox" style="font-size:13px;margin-bottom:10px;"></div>
+      <div class="row">
+        <button onclick="simHeartbeat()">Gửi Heartbeat ESP32</button>
+        <select id="simSlot"><option>P01</option><option>P02</option><option>P03</option><option>P04</option></select>
+        <button class="btn-danger" onclick="simTelemetry('fire')">Mô phỏng Cháy</button>
+        <button class="btn-danger" onclick="simTelemetry('smoke')">Mô phỏng Khói</button>
+        <button class="btn-danger" onclick="simTelemetry('co')">Mô phỏng CO</button>
+        <button class="btn-danger" onclick="simTelemetry('ev')">Lỗi điện P04</button>
+      </div>
+      <table id="safetyTable"><thead><tr><th>Thời gian</th><th>Ô</th><th>Sự cố</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Hàng chờ FIFO (Xăng/Dầu & Xe điện)</h2>
+      <table id="queueTable"><thead><tr><th>Nhóm</th><th>Biển số</th><th>Trạng thái</th><th>Thời gian</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Phiên đỗ xe gần nhất</h2>
+      <table id="sessionsTable"><thead><tr><th>Biển số</th><th>Ô</th><th>Trạng thái</th><th>Giờ vào</th><th>Giờ ra</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Danh sách Phương tiện Đã Đăng Ký</h2>
+      <table id="vehiclesTable"><thead><tr><th>Biển hiển thị</th><th>Canonical</th><th>Chủ xe</th><th>Loại</th><th>Hết hạn ĐK</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Nhật ký Nhận diện Camera AI</h2>
+      <table id="detTable"><thead><tr><th>Camera</th><th>Track</th><th>OCR gốc</th><th>Chuẩn hóa</th><th>Độ tin cậy</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+</main>
+
+<script>
+const toast = (m, err=false) => {
+  const el = document.getElementById('toast');
+  el.style.color = err ? '#ef4444' : '#22c55e';
+  el.textContent = m;
+};
+
+async function apiPost(url, data) {
+  const r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) });
+  const j = await r.json();
+  toast(j.ok ? 'Thành công: ' + JSON.stringify(j) : ('Lỗi: ' + (j.reason || j.error || JSON.stringify(j))), !j.ok);
+  load();
+}
+
+function manualEntry() { apiPost('/api/admin/manual-entry', { plate: document.getElementById('manualPlate').value }); }
+function manualExit() { apiPost('/api/admin/manual-exit', { plate: document.getElementById('manualPlate').value, vehicle_left_slot_confirmed: true }); }
+function overrideSlot() { apiPost('/api/admin/override-slot', { plate: document.getElementById('overridePlate').value, slot_id: document.getElementById('overrideSlot').value }); }
+function resolveSafety(id) { apiPost('/api/admin/resolve-safety', { event_id: id, action: 'RESOLVED', restore_slot: true }); }
+function simHeartbeat() { apiPost('/api/esp32/heartbeat', { gate_healthy: true }); }
+function simTelemetry(kind) {
+  const slot = kind === 'ev' ? 'P04' : document.getElementById('simSlot').value;
+  apiPost('/api/esp32/telemetry', {
+    slot_id: slot,
+    fire_detected: kind === 'fire',
+    smoke_ppm: kind === 'smoke' ? 450 : 0,
+    co_ppm: kind === 'co' ? 85 : 0,
+    ev_electrical_fault: kind === 'ev',
+    sensor_online: true
+  });
+}
+
+async function load() {
+  const s = await (await fetch('/api/snapshot')).json();
+  document.querySelector('#slotsTable tbody').innerHTML = s.slots.map(x =>
+    `<tr><td><strong>${x.slot_id}</strong></td><td>${x.allowed_types.join('/')}</td><td><span class="badge">${x.status}</span></td><td>${x.current_plate || '—'}</td><td>${x.sensor_status}</td></tr>`
+  ).join('');
+
+  const e = s.esp32;
+  document.getElementById('espBox').innerHTML =
+    `Kết nối ESP32-S3: <strong>${e.connected ? 'ONLINE' : 'OFFLINE'}</strong> | Cổng vào: ${e.relay_health.GATE_IN ? 'OK' : 'LỖI'} | Cổng ra: ${e.relay_health.GATE_OUT ? 'OK' : 'LỖI'} | Sạc P04: <strong>${e.ev_charger_enabled ? 'BẬT' : 'ĐÃ NGẮT'}</strong> | Còi: ${e.buzzer_active ? 'ĐANG KÊU' : 'TẮT'}`;
+
+  document.querySelector('#safetyTable tbody').innerHTML = s.safety_events.map(ev =>
+    `<tr><td>${ev.detected_at}</td><td>${ev.slot_id}</td><td>${ev.incident_type} (${ev.plate_canonical || '-'})</td><td>${ev.resolution_status}</td><td>${ev.resolution_status !== 'RESOLVED' ? `<button class="btn-ok" onclick="resolveSafety('${ev.event_id}')">Xác nhận xử lý</button>` : 'Đã xử lý'}</td></tr>`
+  ).join('');
+
+  document.querySelector('#queueTable tbody').innerHTML = s.waiting_queue.map(q =>
+    `<tr><td>${q.vehicle_group}</td><td><strong>${q.plate_canonical}</strong></td><td>${q.queue_status}</td><td>${q.queued_at}</td></tr>`
+  ).join('');
+
+  document.querySelector('#sessionsTable tbody').innerHTML = s.recent_sessions.map(ss =>
+    `<tr><td><strong>${ss.plate_display}</strong></td><td>${ss.slot_id}</td><td>${ss.session_status}</td><td>${ss.entry_time}</td><td>${ss.exit_time || '—'}</td></tr>`
+  ).join('');
+
+  document.querySelector('#vehiclesTable tbody').innerHTML = s.vehicles.map(v =>
+    `<tr><td><strong>${v.plate_display}</strong></td><td>${v.plate_canonical}</td><td>${v.owner_name}</td><td>${v.vehicle_type}</td><td>${v.inspection_expiry}</td></tr>`
+  ).join('');
+
+  document.querySelector('#detTable tbody').innerHTML = s.detection_events.map(d =>
+    `<tr><td>${d.camera_id}</td><td>#${d.track_id}</td><td>${d.raw_ocr}</td><td>${d.plate_canonical}</td><td>${Math.round(d.confidence * 100)}%</td></tr>`
+  ).join('');
+}
+
+setInterval(load, 2500);
+load();
+</script>
+</body>
+</html>

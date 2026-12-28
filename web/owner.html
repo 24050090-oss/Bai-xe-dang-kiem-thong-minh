@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CK-HTTM | Đăng Ký Phương Tiện (Chủ Xe)</title>
+  <style>
+    :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; --ok:#22c55e; --err:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+    body { background:var(--bg); color:var(--text); }
+    header { background:#0f172a; border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .brand { font-size:18px; font-weight:700; color:var(--accent); }
+    nav a { color:var(--text); text-decoration:none; padding:8px 14px; border-radius:8px; margin-left:6px; background:#1e293b; font-size:14px; }
+    nav a.active { background:var(--accent); color:#0f172a; font-weight:700; }
+    main { max-width:980px; margin:0 auto; padding:24px; display:grid; gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; }
+    h2 { font-size:16px; color:var(--accent); margin-bottom:12px; }
+    .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
+    input, select, button { width:100%; background:#1e293b; color:var(--text); border:1px solid #334155; border-radius:8px; padding:9px 12px; font-size:14px; }
+    button { cursor:pointer; font-weight:700; }
+    .btn-primary { background:var(--accent); color:#0f172a; border:none; }
+    .msg { margin-top:10px; font-size:13px; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">CK-HTTM • Cổng Đăng Ký Phương Tiện Ô Tô</div>
+  <nav>
+    <a href="/dashboard">Dashboard Camera</a>
+    <a href="/admin">Quản trị Admin</a>
+    <a href="/owner" class="active">Chủ xe & Đăng ký</a>
+  </nav>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Đăng ký / Cập nhật Hồ sơ Ô tô Đăng kiểm</h2>
+    <div class="form-grid">
+      <div>
+        <label>Biển số ô tô (VD: 93a123.45, 51H-987.65)</label>
+        <input id="plate" oninput="previewNorm()" placeholder="93A-123.45" />
+        <div id="normPreview" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
+      </div>
+      <div>
+        <label>Tên chủ xe</label>
+        <input id="owner" placeholder="Nguyễn Văn A" />
+      </div>
+      <div>
+        <label>Loại nhiên liệu (chỉ tiếp nhận ô tô 4 bánh)</label>
+        <select id="vtype">
+          <option value="GASOLINE">Xe xăng (GASOLINE → P01/P02/P03)</option>
+          <option value="DIESEL">Xe dầu (DIESEL → P01/P02/P03)</option>
+          <option value="ELECTRIC">Xe điện (ELECTRIC → P04)</option>
+        </select>
+      </div>
+      <div>
+        <label>Ngày đăng kiểm</label>
+        <input id="idate" type="date" />
+      </div>
+      <div>
+        <label>Ngày hết hạn đăng kiểm</label>
+        <input id="iexp" type="date" />
+      </div>
+    </div>
+    <div style="margin-top:14px;max-width:240px;">
+      <button class="btn-primary" onclick="registerVehicle()">Lưu hồ sơ phương tiện</button>
+    </div>
+    <div id="regMsg" class="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>Tra cứu trạng thái xe & chỗ đỗ</h2>
+    <div style="display:flex;gap:10px;max-width:460px;">
+      <input id="lookupPlate" placeholder="Nhập biển số bất kỳ định dạng (93a12345)" />
+      <button class="btn-primary" style="width:140px" onclick="lookup()">Tra cứu</button>
+    </div>
+    <pre id="lookupResult" style="margin-top:12px;font-size:12px;background:#030712;padding:12px;border-radius:8px;overflow:auto;">Nhập biển số để kiểm tra.</pre>
+  </div>
+</main>
+
+<script>
+const today = new Date().toISOString().slice(0,10);
+document.getElementById('idate').value = today;
+document.getElementById('iexp').value = new Date(Date.now() + 365*86400000).toISOString().slice(0,10);
+
+async function previewNorm() {
+  const plate = document.getElementById('plate').value;
+  if (!plate.trim()) { document.getElementById('normPreview').textContent = ''; return; }
+  const r = await fetch('/api/plate/normalize', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ plate, allow_ocr_fix: false })
+  });
+  const j = await r.json();
+  const el = document.getElementById('normPreview');
+  el.style.color = j.valid && j.is_car ? '#22c55e' : '#ef4444';
+  el.textContent = j.valid && j.is_car
+    ? `Chuẩn hóa: ${j.display} (ID: ${j.canonical})`
+    : `Không hợp lệ: ${j.reason}`;
+}
+
+async function registerVehicle() {
+  const payload = {
+    plate: document.getElementById('plate').value,
+    owner_name: document.getElementById('owner').value,
+    vehicle_type: document.getElementById('vtype').value,
+    inspection_date: document.getElementById('idate').value,
+    inspection_expiry: document.getElementById('iexp').value,
+  };
+  const r = await fetch('/api/vehicles/register', {
+    method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)
+  });
+  const j = await r.json();
+  const el = document.getElementById('regMsg');
+  el.style.color = j.ok ? '#22c55e' : '#ef4444';
+  el.textContent = j.ok ? `Đã lưu hồ sơ: ${j.vehicle.plate_display} (ID: ${j.vehicle.plate_canonical})` : `Lỗi: ${j.error}`;
+}
+
+async function lookup() {
+  const p = encodeURIComponent(document.getElementById('lookupPlate').value);
+  const r = await fetch('/api/vehicles/lookup?plate=' + p);
+  const j = await r.json();
+  document.getElementById('lookupResult').textContent = JSON.stringify(j, null, 2);
+}
+</script>
+</body>
+</html>

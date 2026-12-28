@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CK-HTTM | Dashboard Camera Thời Gian Thực</title>
+  <style>
+    :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --err:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+    body { background:var(--bg); color:var(--text); min-height:100vh; }
+    header { background:#0f172a; border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .brand { font-size:18px; font-weight:700; color:var(--accent); }
+    nav a { color:var(--text); text-decoration:none; padding:8px 14px; border-radius:8px; margin-left:6px; background:#1e293b; font-size:14px; }
+    nav a.active { background:var(--accent); color:#0f172a; font-weight:700; }
+    main { max-width:1440px; margin:0 auto; padding:20px; display:grid; gap:18px; }
+    .status-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+    .slot-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .slot-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+    .badge { padding:3px 9px; border-radius:999px; font-size:12px; font-weight:700; }
+    .b-AVAILABLE { background:rgba(34,197,94,.18); color:var(--ok); }
+    .b-RESERVED { background:rgba(245,158,11,.18); color:var(--warn); }
+    .b-OCCUPIED { background:rgba(56,189,248,.18); color:var(--accent); }
+    .b-WARNING, .b-OUT_OF_SERVICE { background:rgba(239,68,68,.2); color:var(--err); }
+    .cam-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:16px; }
+    .cam-card { background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+    .cam-head { padding:12px 14px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+    .cam-img { width:100%; aspect-ratio:16/9; object-fit:contain; background:#030712; display:block; }
+    .cam-foot { padding:12px 14px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; border-top:1px solid var(--border); font-size:13px; }
+    button, input[type=text] { background:#1e293b; color:var(--text); border:1px solid #334155; border-radius:8px; padding:7px 12px; font-size:13px; }
+    button { cursor:pointer; font-weight:600; }
+    button:hover { border-color:var(--accent); }
+    .btn-primary { background:var(--accent); color:#0f172a; border:none; }
+    .log-box { background:#030712; border:1px solid var(--border); border-radius:10px; padding:12px; font-family:ui-monospace,monospace; font-size:12px; max-height:220px; overflow:auto; }
+    .banner-alert { background:rgba(239,68,68,.18); border:1px solid var(--err); color:#fecaca; padding:12px 16px; border-radius:10px; display:none; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">CK-HTTM • Bãi Đỗ Xe Đăng Kiểm Thông Minh (4 Ô: P01–P04)</div>
+  <nav>
+    <a href="/dashboard" class="active">Dashboard Camera</a>
+    <a href="/admin">Quản trị Admin</a>
+    <a href="/owner">Chủ xe & Đăng ký</a>
+  </nav>
+</header>
+
+<main>
+  <div id="safetyBanner" class="banner-alert"></div>
+
+  <section class="status-strip" id="slotsRow"></section>
+
+  <section class="cam-grid">
+    <div class="cam-card" data-cam="GATE_IN">
+      <div class="cam-head">
+        <strong>Camera Cổng Vào (GATE_IN)</strong>
+        <span class="badge" id="status-GATE_IN">OFFLINE</span>
+      </div>
+      <img class="cam-img" id="img-GATE_IN" src="/api/camera/GATE_IN/frame.jpg" alt="GATE_IN" />
+      <div class="cam-foot">
+        <input type="text" id="src-GATE_IN" value="0" style="width:90px" placeholder="Cam idx/RTSP" />
+        <button onclick="startCam('GATE_IN')">Mở nguồn</button>
+        <input type="file" id="file-GATE_IN" accept="image/*" style="display:none" onchange="uploadTestImage('GATE_IN', this)" />
+        <button class="btn-primary" onclick="document.getElementById('file-GATE_IN').click()">Đưa ảnh thật vào AI</button>
+      </div>
+    </div>
+
+    <div class="cam-card" data-cam="PARKING_LOT">
+      <div class="cam-head">
+        <strong>Camera Giám Sát Bãi (PARKING_LOT)</strong>
+        <span class="badge" id="status-PARKING_LOT">OFFLINE</span>
+      </div>
+      <img class="cam-img" id="img-PARKING_LOT" src="/api/camera/PARKING_LOT/frame.jpg" alt="PARKING_LOT" />
+      <div class="cam-foot">
+        <input type="text" id="src-PARKING_LOT" value="1" style="width:90px" placeholder="Cam idx/RTSP" />
+        <button onclick="startCam('PARKING_LOT')">Mở nguồn</button>
+        <input type="file" id="file-PARKING_LOT" accept="image/*" style="display:none" onchange="uploadTestImage('PARKING_LOT', this)" />
+        <button class="btn-primary" onclick="document.getElementById('file-PARKING_LOT').click()">Đưa ảnh thật vào AI</button>
+      </div>
+    </div>
+
+    <div class="cam-card" data-cam="GATE_OUT">
+      <div class="cam-head">
+        <strong>Camera Cổng Ra (GATE_OUT)</strong>
+        <span class="badge" id="status-GATE_OUT">OFFLINE</span>
+      </div>
+      <img class="cam-img" id="img-GATE_OUT" src="/api/camera/GATE_OUT/frame.jpg" alt="GATE_OUT" />
+      <div class="cam-foot">
+        <input type="text" id="src-GATE_OUT" value="2" style="width:90px" placeholder="Cam idx/RTSP" />
+        <button onclick="startCam('GATE_OUT')">Mở nguồn</button>
+        <input type="file" id="file-GATE_OUT" accept="image/*" style="display:none" onchange="uploadTestImage('GATE_OUT', this)" />
+        <button class="btn-primary" onclick="document.getElementById('file-GATE_OUT').click()">Đưa ảnh thật vào AI</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slot-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong>Sự kiện nhận diện & điều phối gần nhất</strong>
+      <span id="deviceHealth" style="font-size:13px;color:var(--muted)"></span>
+    </div>
+    <div class="log-box" id="aiLog">Đang tải...</div>
+  </section>
+</main>
+
+<script>
+function refreshFrames() {
+  for (const cid of ['GATE_IN', 'PARKING_LOT', 'GATE_OUT']) {
+    const img = document.getElementById('img-' + cid);
+    img.src = `/api/camera/${cid}/frame.jpg?t=${Date.now()}`;
+  }
+}
+
+async function startCam(cid) {
+  const src = document.getElementById('src-' + cid).value.trim();
+  const r = await fetch(`/api/camera/${cid}/start`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ source: src })
+  });
+  const j = await r.json();
+  document.getElementById('aiLog').textContent = JSON.stringify(j, null, 2);
+}
+
+function uploadTestImage(cid, input) {
+  const f = input.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const r = await fetch(`/api/camera/${cid}/process-image`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ image_base64: reader.result, confirm_frames: 3 })
+    });
+    const j = await r.json();
+    document.getElementById('aiLog').textContent = `[${cid}] ` + JSON.stringify(j, null, 2);
+    refreshFrames();
+    loadSnapshot();
+  };
+  reader.readAsDataURL(f);
+  input.value = '';
+}
+
+async function loadSnapshot() {
+  const r = await fetch('/api/snapshot');
+  const s = await r.json();
+
+  const slotsRow = document.getElementById('slotsRow');
+  slotsRow.innerHTML = s.slots.map(sl => `
+    <div class="slot-card">
+      <div class="slot-top">
+        <strong>${sl.slot_id} (${sl.slot_id === 'P04' ? 'Xe điện' : 'Xăng / Dầu'})</strong>
+        <span class="badge b-${sl.status}">${sl.status}</span>
+      </div>
+      <div style="font-size:14px;">Biển số: <strong>${sl.current_plate || '—'}</strong></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">Cảm biến: ${sl.sensor_status}</div>
+    </div>
+  `).join('');
+
+  for (const cid of ['GATE_IN', 'PARKING_LOT', 'GATE_OUT']) {
+    const st = s.cameras[cid];
+    const el = document.getElementById('status-' + cid);
+    el.textContent = st && st.connected ? 'ONLINE' : 'OFFLINE';
+    el.className = 'badge ' + (st && st.connected ? 'b-AVAILABLE' : 'b-WARNING');
+  }
+
+  const esp = s.esp32;
+  document.getElementById('deviceHealth').textContent =
+    `ESP32-S3: ${esp.connected ? 'ONLINE' : 'OFFLINE'} | Sạc P04: ${esp.ev_charger_enabled ? 'BẬT' : 'ĐÃ NGẮT'} | Hàng chờ: ${s.waiting_queue.length} | DB: ${s.db_healthy ? 'OK' : 'ERR'}`;
+
+  const banner = document.getElementById('safetyBanner');
+  const openSaf = (s.safety_events || []).filter(e => e.resolution_status !== 'RESOLVED');
+  if (openSaf.length > 0) {
+    banner.style.display = 'block';
+    banner.textContent = `CẢNH BÁO AN TOÀN (${openSaf.length}): ` + openSaf.map(e => `[${e.slot_id}] ${e.incident_type} (${e.plate_canonical || 'N/A'})`).join(' • ');
+  } else {
+    banner.style.display = 'none';
+  }
+}
+
+setInterval(() => { loadSnapshot(); refreshFrames(); }, 2000);
+loadSnapshot();
+</script>
+</body>
+</html>
